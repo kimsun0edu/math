@@ -361,8 +361,65 @@
     .tabs .tab{padding:8px 11px}
   }
 </style>
+<!-- ===== 비밀번호 잠금 (이 앱 전용) =====
+     비밀번호 자체는 적지 않고 SHA-256 해시만 둡니다.
+     비밀번호를 바꾸려면 새 비밀번호의 SHA-256 값을 PW_HASH에 넣으세요. -->
+<script>
+  (function(){
+    var ok = false;
+    try { ok = sessionStorage.getItem("ib-aa-tok-unlocked") === "1"; } catch (e) {}
+    if (!ok) document.documentElement.classList.add("pw-locked");
+  })();
+</script>
+<style>
+  html.pw-locked .app{display:none}
+  #pw-gate{display:none}
+  html.pw-locked #pw-gate{display:flex}
+  #pw-gate{min-height:100vh;align-items:center;justify-content:center;padding:16px}
+  #pw-gate form{width:100%;max-width:340px;background:var(--panel);border:1px solid var(--line);
+    border-radius:var(--radius);box-shadow:var(--shadow);padding:26px 22px;display:grid;gap:12px;text-align:center}
+  #pw-gate h2{margin:0;font-size:19px}
+  #pw-gate p{margin:0;font-size:13.5px;color:var(--muted);line-height:1.6}
+  #pw-gate input{font:inherit;font-size:20px;letter-spacing:.3em;text-align:center;padding:11px 12px;
+    border:1px solid var(--line);border-radius:12px;background:#fff;color:var(--text);width:100%}
+  #pw-gate input:focus{outline:2px solid var(--accent);outline-offset:1px}
+  #pw-gate button{font:inherit;font-weight:700;padding:11px;border:0;border-radius:12px;background:var(--text);color:#fff;cursor:pointer}
+  #pw-gate .pw-err{color:#c2410c;font-size:13px;min-height:1.2em}
+  #pw-gate a{color:var(--muted);font-size:13px}
+</style>
 </head>
 <body>
+<div id="pw-gate">
+  <form id="pwForm" autocomplete="off">
+    <h2>🔒 비밀번호가 필요합니다</h2>
+    <p>수업 중 안내받은 비밀번호를 입력하세요.</p>
+    <input id="pwInput" type="password" inputmode="numeric" aria-label="비밀번호" autofocus>
+    <button type="submit">들어가기</button>
+    <div class="pw-err" id="pwErr" role="alert"></div>
+    <a href="../#tools">← 메인으로</a>
+  </form>
+</div>
+<script>
+  (function(){
+    var PW_HASH = "043b901f48c813cfb6c1bb34ff866f0f73e2690a8181de6121a0278f31b6253d";
+    var form = document.getElementById("pwForm"), input = document.getElementById("pwInput"), err = document.getElementById("pwErr");
+    function hex(buf){ return Array.from(new Uint8Array(buf)).map(function(b){ return b.toString(16).padStart(2, "0"); }).join(""); }
+    form.addEventListener("submit", function(e){
+      e.preventDefault();
+      if (!(window.crypto && crypto.subtle)) { err.textContent = "이 브라우저에서는 잠금을 풀 수 없습니다. 배포 주소(https)로 접속하세요."; return; }
+      crypto.subtle.digest("SHA-256", new TextEncoder().encode(input.value.trim())).then(function(h){
+        if (hex(h) === PW_HASH) {
+          try { sessionStorage.setItem("ib-aa-tok-unlocked", "1"); } catch (e) {}
+          document.documentElement.classList.remove("pw-locked");
+          window.dispatchEvent(new Event("resize"));
+        } else {
+          err.textContent = "비밀번호가 맞지 않습니다.";
+          input.value = ""; input.focus();
+        }
+      });
+    });
+  })();
+</script>
 <div class="app">
   <div class="topbar">
     <div class="brand-area">
