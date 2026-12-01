@@ -366,9 +366,9 @@
      비밀번호를 바꾸려면 새 비밀번호의 SHA-256 값을 PW_HASH에 넣으세요. -->
 <script>
   (function(){
-    var ok = false;
-    try { ok = sessionStorage.getItem("ib-aa-tok-unlocked") === "1"; } catch (e) {}
-    if (!ok) document.documentElement.classList.add("pw-locked");
+    // 들어올 때마다 항상 잠금 (새로고침해도 다시 비밀번호를 묻습니다)
+    try { sessionStorage.removeItem("ib-aa-tok-unlocked"); } catch (e) {}
+    document.documentElement.classList.add("pw-locked");
   })();
 </script>
 <style>
@@ -409,7 +409,6 @@
       if (!(window.crypto && crypto.subtle)) { err.textContent = "이 브라우저에서는 잠금을 풀 수 없습니다. 배포 주소(https)로 접속하세요."; return; }
       crypto.subtle.digest("SHA-256", new TextEncoder().encode(input.value.trim())).then(function(h){
         if (hex(h) === PW_HASH) {
-          try { sessionStorage.setItem("ib-aa-tok-unlocked", "1"); } catch (e) {}
           document.documentElement.classList.remove("pw-locked");
           window.dispatchEvent(new Event("resize"));
         } else {
