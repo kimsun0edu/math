@@ -428,7 +428,7 @@ const LS={get(k,d){try{const v=localStorage.getItem(k);return v?JSON.parse(v):d}
 /* ▼ 공유 모드 설정: 구글 시트에 연결한 Apps Script 웹 앱 주소(…/exec)를 따옴표 안에 붙여 넣으세요.
      비워 두면 미리보기 모드(이 브라우저에만 저장)로 동작합니다. Apps Script 안에서 열 때는 자동으로 연결됩니다. */
 const API_URL='https://script.google.com/macros/s/AKfycbyEiZCA_Q-Md3dCtUdotO30nYCvXa6TDoEbQpagDtyyXTeCmBBs4-8f3xY2aLp3IQ3viw/exec';
-const HOST_PW_HASH='eaf2067e34d6876930d2b304db688ab6b9d5064b7e682f7831297d39fbe01c92'; // 진행자 비밀번호 1207의 SHA-256
+const HOST_PW_HASH='043b901f48c813cfb6c1bb34ff866f0f73e2690a8181de6121a0278f31b6253d'; // 진행자 비밀번호의 SHA-256 (바꾸려면 새 비밀번호의 SHA-256 값을 넣으세요)
 const GAS=typeof google!=='undefined'&&!!(google.script&&google.script.run);
 const REMOTE=!GAS&&/^https:\/\/script\.google(usercontent)?\.com\//.test(API_URL);
 const LIVE=GAS||REMOTE;
