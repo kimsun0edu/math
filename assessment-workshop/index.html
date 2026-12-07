@@ -279,13 +279,13 @@ details.hsec{border:1px solid var(--line);background:var(--panel);border-radius:
     <div style="overflow-x:auto"><table style="font-size:14px"><thead><tr><th>수학 질문</th><th>TOK 지식 질문</th></tr></thead><tbody id="br-tbl"></tbody></table></div>
     <p class="mute" style="margin-top:10px">위 서·논술형 문항(예: 2(5) 판매 가격과 판별식) 뒤에 붙일 짧은 글쓰기 질문을 만들어 공유해 보세요.</p>
     <div class="grid2" style="gap:10px"><input type="text" id="br-m" maxlength="120" placeholder="수학 질문 (예: 392,000원 이상이 되는 판매 가격이 존재하는가?)" aria-label="수학 질문"><input type="text" id="br-k" maxlength="160" placeholder="지식 질문 (예: 모델이 알려 준 최적 가격을 현실에서도 믿을 수 있는가?)" aria-label="지식 질문"></div>
-    <div class="row"><button id="br-save">공유</button></div><div class="wall" id="br-res"></div></div>
+    <div class="row"><button id="br-save">공유</button><button class="ghost" type="button" id="br-ex">예시로 채워 보기</button></div><div class="wall" id="br-res"></div></div>
   <div class="card"><span class="tag">활동 3</span><h3>수행지시어 사다리 만들기</h3><p class="mute">성취기준 하나를 골라, 상자 설계 문항처럼 인지적 요구가 한 단계씩 올라가는 문항 3개를 써 보세요. 수행지시어에 밑줄을 긋는다는 생각으로요.</p>
     <label for="ld-std">성취기준</label><input type="text" id="ld-std" maxlength="160" placeholder="예: [10공수2-02-03] 함수의 그래프를 이용하여 ...">
     <label for="ld-q0">문항 1 (개념·기능 확인)</label><textarea id="ld-q0" maxlength="300"></textarea>
     <label for="ld-q1">문항 2 (근거를 들어 판단·설명)</label><textarea id="ld-q1" maxlength="300"></textarea>
     <label for="ld-q2">문항 3 (비교·일반화·확장)</label><textarea id="ld-q2" maxlength="300"></textarea>
-    <div class="row"><button id="ld-save">공유</button></div><div class="wall" id="ld-res"></div></div>
+    <div class="row"><button id="ld-save">공유</button><button class="ghost" type="button" id="ld-ex">예시로 채워 보기</button></div><div class="wall" id="ld-res"></div></div>
 </section>
 
 <section class="view" id="v-dlm">
@@ -328,7 +328,7 @@ details.hsec{border:1px solid var(--line);background:var(--panel);border-radius:
     <div class="q"><h3>6 · 배움 되돌아보기</h3><p class="mute">지표 문장으로 스스로 점검하세요. 판정이 아니라 자기 점검입니다.</p>
       <div class="opts" id="qs-opts" style="display:grid"></div>
       <label for="qs-in">이 방법을 어디에 또 쓸까요? (전이)</label><input type="text" id="qs-in" maxlength="120">
-      <div class="row"><button id="qs-save">제출</button></div><div class="wall" id="qs-res"></div></div>
+      <div class="row"><button id="qs-save">제출</button><button class="ghost" type="button" id="qs-ex">예시 보기</button></div><p class="note" id="qs-ex-box" hidden>예시: 버스 정류장 설치 기준, 소음 측정 범위처럼 ‘거리 조건’이 들어 있는 규칙을 좌표와 식으로 판단할 때. 다른 교과에서는 사회 시간의 법 조문 해석, 과학 시간의 측정 오차 판단에도 같은 질문 만들기 → 식으로 표현 → 한계 검토 흐름을 쓸 수 있습니다.</p><div class="wall" id="qs-res"></div></div>
   </div>
   <div class="card soft"><span class="tag">관찰하고, 기록한다</span>
     <div class="grid3"><div class="note" style="background:var(--panel)"><b>관찰 메모</b><br>수업 중 단계별 관찰 포인트를 지표 코드와 함께 체크</div><div class="note" style="background:var(--panel)"><b>근거 확인</b><br>질문 카드 · 성찰지 · 탐구 결과물</div><div class="note" style="background:var(--panel)"><b>학생부 기재</b><br>코드가 아니라 관찰된 학생 행동으로 서술</div></div>
@@ -391,7 +391,7 @@ details.hsec{border:1px solid var(--line);background:var(--panel);border-radius:
       <label for="d-ai2">추가 지침</label><input type="text" id="d-ai2" maxlength="120"></div>
     <div class="card"><span class="tag">5. 체크리스트로 점검</span><div class="opts" id="d-mct" style="display:grid"></div><p class="res" id="d-score"></p></div>
   </div>
-  <div class="row"><button id="d-save">갤러리에 공유</button><button class="ghost" id="d-copy">텍스트로 복사</button><span class="mute" id="d-msg"></span></div>
+  <div class="row"><button id="d-save">갤러리에 공유</button><button class="ghost" type="button" id="d-ex">예시로 채워 보기</button><button class="ghost" id="d-copy">텍스트로 복사</button><span class="mute" id="d-msg"></span></div>
   <textarea id="d-copybox" hidden readonly style="margin-top:10px;min-height:200px"></textarea>
 </section>
 
@@ -632,6 +632,47 @@ $('#v-s3').addEventListener('input',saveDraft);$('#v-s3').addEventListener('chan
 const designText=d=>[`[수행평가 설계] ${d.title}`,`대상: ${d.target}`,`성취기준: ${d.std}`,`핵심 아이디어: ${d.idea}`,`평가 영역: ${(d.comp||[]).map(i=>COMP[i]).join(', ')}`,`수행지시어: ${d.verb}`,`핵심 기능·연결 실천 지표: ${d.skill||''}`,`학습 전략·명시적 지도: ${d.strat||''}`,'',...GR.map(g=>`${g[1]}: ${d[g[0]]||''}`),'','[채점기준]',...(d.crit||[]).filter(c=>c.n).map(c=>`- ${c.n} (${c.p||'-'}점)\n  매우 높음: ${c.l[0]}\n  높음: ${c.l[1]}\n  보통: ${c.l[2]}\n  낮음: ${c.l[3]}`),'','[AI 활용 지침]',...(d.ai||[]).map(i=>'- '+AI[i]),...(d.ai2?['- '+d.ai2]:[])].join('\n');
 $('#d-copy').onclick=async()=>{const t=designText(designVal());const b=$('#d-copybox');b.value=t;b.hidden=false;try{await navigator.clipboard.writeText(t);toast('복사했어요.')}catch(e){b.select();toast('아래 상자의 내용을 복사해 주세요.')}};
 $('#d-save').onclick=()=>{const d=designVal();if(!d.title)return toast('과제명을 적어 주세요.');save('design',d)};
+
+/* ---------- 지우기 · 예시 ---------- */
+const emptyCrit=()=>[{n:'',p:'',l:['','','','']},{n:'',p:'',l:['','','','']}];
+const designHas=()=>{const d=designVal();return F.some(f=>d[f])||d.comp.length||d.ai.length||d.mct.length||crit.some(c=>c.n||c.p||c.l.some(Boolean))};
+const designClear=()=>{crit=emptyCrit();const d={};F.forEach(f=>d[f]='');designSet({...d,comp:[],ai:[],mct:[],crit:crit});$('#d-copybox').hidden=true;LS.set('pa_design',designVal())};
+const CLEAR=[
+  ['ptype-save',()=>setPicked('ptype',[])],
+  ['parea-save',()=>{$('#parea-in').value=''}],
+  ['diag-save',()=>document.querySelectorAll('#diag input').forEach(x=>x.checked=false)],
+  ['rw-save',()=>{$('#rw-in').value='';$('#rw-hint-box').hidden=true}],
+  ['mct-save',()=>setPicked('mct',[])],
+  ['dtype-save',()=>setPicked('dtype',[])],
+  ['pl-save',()=>{planSet({title:'',note:'',s:SEM.map(()=>['','']),l:['','','','','']});LS.set('pa_plan',planVal())},1],
+  ['ld-save',()=>['ld-std','ld-q0','ld-q1','ld-q2'].forEach(i=>$('#'+i).value='')],
+  ['qs-save',()=>{setPicked('qself',[]);$('#qs-in').value='';$('#qs-ex-box').hidden=true}],
+  ['br-save',()=>{$('#br-m').value='';$('#br-k').value=''}],
+  ['d-save',designClear,1],
+  ['qna-save',()=>{$('#qna-in').value=''}]];
+CLEAR.forEach(([id,fn,ask])=>{const b=document.createElement('button');b.type='button';b.className='ghost';b.textContent='지우기';b.title='이 항목에 입력한 내용을 비웁니다';
+  b.onclick=()=>{if(ask&&!confirm('이 항목에 작성한 내용을 모두 지울까요?'))return;fn();toast('입력 내용을 지웠어요. 다시 작성해 보세요.')};$('#'+id).after(b)});
+$('#ld-ex').onclick=()=>{$('#ld-std').value='공통수학1 · 다항식의 나눗셈, 인수정리, 인수분해 (2026 대구형 서·논술형 1번 상자 설계)';
+  $('#ld-q0').value='상자 A의 부피 V_A(x) = x³ + 6x² + 11x + 6을 조립제법을 이용하여 x + 1로 나눈 몫을 구하시오.';
+  $('#ld-q1').value='상자 B의 밑면이 상자 A의 밑면과 같을 때, 인수정리를 이용하여 V_B(x) = x³ + px² + qx + 18의 p, q의 값을 구하고 그렇게 판단한 이유를 설명하시오.';
+  $('#ld-q2').value='상자 C의 부피가 V_B(x) − V_A(x)일 때 상자 C가 같은 밑면의 직육면체로 설계될 수 있는지 인수분해를 이용하여 설명하고, 두 상자의 부피의 차가 어떤 조건을 만족하면 항상 가능한지 일반화하시오.';
+  toast('예시를 채웠어요. 내 성취기준에 맞게 고쳐 보세요.')};
+$('#br-ex').onclick=()=>{$('#br-m').value='392,000원 이상이 되는 판매 가격이 존재하는가?';$('#br-k').value='모델이 알려 준 최적 가격을 현실에서도 믿을 수 있는가?';toast('예시를 채웠어요. 고쳐서 공유해 보세요.')};
+$('#qs-ex').onclick=()=>{const b=$('#qs-ex-box');b.hidden=!b.hidden};
+const DEX={title:'학교 앞 가게, 교육환경보호구역일까? 법의 문장을 식으로 판정하기',target:'1학년 공통수학2',
+  std:'[10공수2-01-03] 점과 직선 사이의 거리를 구할 수 있다.\n[10공수2-01-04] 원의 방정식을 구하고, 그 그래프를 그릴 수 있다.',
+  idea:'법의 문장(거리 조건)은 원의 내부와 점과 직선 사이 거리의 부등식으로 표현할 수 있고, 그 식을 근거로 현실의 판단을 내릴 수 있다.',
+  comp:[1,2,3],verb:'표현하시오, 판단하시오, 설명하시오',skill:'논리적 표현 · 비판적 사고 / 고01표현-06, 고03비판-02',
+  strat:'QFT(질문형성기법)로 질문 만들기 → 거리 조건을 식으로 표현하는 시범 → 우리 학교 지도에서 연습 → 모델의 한계 검토',
+  g:'거리 조건이 원의 내부와 점과 직선 사이 거리의 부등식으로 표현됨을 이해하고, 이를 이용해 가게가 보호구역에 속하는지 근거를 들어 판단한다.',
+  r:'당신은 구청 교육환경 담당 주무관이다.',a:'가게 개업을 준비하는 주민과 학교 운영위원회',
+  s:'학교 앞에 새 가게가 들어서려 한다. 「교육환경 보호에 관한 법률」의 거리 조건(학교 출입문으로부터 50m, 학교 경계로부터 200m)에 따라 이 가게가 보호구역에 속하는지 판단해야 한다. 출입문이 여러 개이고, 경계가 직선이 아닌 곳도 있다.',
+  p:'좌표평면 위 판정 과정과 결론을 담은 주민용 1쪽 안내문',
+  st:'거리 조건을 식으로 정확히 표현함 · 계산 결과로 판정의 근거를 제시함 · 출입문이 여러 개이거나 경계가 곡선일 때 등 모델의 한계와 적용 조건을 밝힘',
+  ai:[0,2,4],ai2:'인공지능이 알려 준 좌표나 계산 결과는 반드시 직접 다시 계산해 확인한다.',mct:[0,1,2,3,4,5],
+  crit:[{n:'추론 (판정의 타당성)',p:'10',l:['거리 조건을 원과 직선의 식으로 정확히 세우고, 계산 결과를 근거로 판정하며 모델의 적용 조건과 한계까지 밝힘','식과 계산이 정확하고 결론을 근거와 연결하나, 모델의 한계는 다루지 않음','식을 세웠으나 계산이나 판정 근거에 일부 오류가 있음','거리 조건을 식으로 나타내지 못하거나 근거 없이 결론만 제시함']},
+    {n:'의사소통 (주민용 안내문)',p:'10',l:['좌표·그림·식을 연결해 주민이 이해할 수 있도록 판정 과정을 논리적으로 조직함','판정 과정과 결론을 명확히 전달하나 그림과 식의 연결이 부분적임','결론은 전달되나 과정 설명이 단편적임','과정 없이 결론만 제시하거나 수학 용어 사용이 부정확함']}]};
+$('#d-ex').onclick=()=>{if(designHas()&&!confirm('지금 작성한 내용이 예시로 바뀝니다. 계속할까요?'))return;designSet(JSON.parse(JSON.stringify(DEX)));LS.set('pa_design',designVal());toast('예시를 채웠어요. 우리 학교 과제로 고쳐 보세요.')};
 
 /* ---------- 갤러리 ---------- */
 $('#g-filter').onchange=renderGallery;
