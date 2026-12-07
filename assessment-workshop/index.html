@@ -1,0 +1,746 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>수행평가 워크숍</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;800&display=swap" rel="stylesheet">
+<link href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/static/pretendard.min.css" rel="stylesheet">
+<style>
+/* 내 수학 실험실 공통 테마(app-template)의 색·글꼴을 따른 연수 워크북.
+   종이 격자 바탕, 먹색 주조, 라임 형광펜과 주황 포인트. */
+:root{color-scheme:light;--hf:Pretendard,"Apple SD Gothic Neo","Noto Sans KR",sans-serif;
+--bg:#f2f0e9;--panel:#fbf9f3;--soft:#f4f1e9;--ink:#15171a;--mute:#6b6f74;--blue:#15171a;--blue2:#15171a;--accent:#ff5a30;
+--yel:#d9f24f;--line:#d8d2c7;--ok:#2f7a4f;--bad:#b44634}
+*{box-sizing:border-box;min-width:0}
+body{word-break:keep-all;overflow-wrap:anywhere;margin:0;background:linear-gradient(rgba(21,23,26,.035) 1px,transparent 1px),linear-gradient(90deg,rgba(21,23,26,.035) 1px,transparent 1px),var(--bg);background-size:34px 34px;color:var(--ink);font:16px/1.6 var(--hf);letter-spacing:-.015em;overflow-x:clip}
+h1,h2,h3{font-family:var(--hf);font-weight:800;letter-spacing:-.04em;line-height:1.15;margin:0 0 .4em;text-wrap:balance}
+h1{font-size:clamp(28px,4.4vw,46px);color:var(--blue2)}h2{font-size:clamp(24px,3vw,32px);color:var(--blue2)}h3{font-size:20px}
+p{margin:.3em 0 .8em}a{color:var(--blue)}
+header{position:sticky;top:0;z-index:5;background:rgba(242,240,233,.92);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+.home{display:flex;align-items:center;gap:10px;color:var(--ink);text-decoration:none;padding:6px 10px 6px 6px;border-radius:12px;flex:none}
+.home:hover{background:#e7e3d9}.home i{font-style:normal;width:31px;height:31px;border:1px solid #c9c4b8;border-radius:50%;display:grid;place-items:center;background:var(--panel)}
+.home span{line-height:1.15}.home strong{display:block;font-size:14px;font-weight:800;letter-spacing:-.035em}.home small{display:block;margin-top:3px;color:#8a8d90;font-family:ui-monospace,Consolas,monospace;font-size:8px;letter-spacing:.13em}
+.brand em{font-style:normal;background:linear-gradient(transparent 60%,var(--yel) 0)}
+@media(max-width:820px){.home span{display:none}}
+.top{display:flex;align-items:center;gap:12px;padding:10px max(4vw,14px);flex-wrap:wrap}
+.brand{font-family:var(--hf);font-weight:800;font-size:19px;color:var(--blue2);flex:1 1 auto}
+.chip{display:inline-flex;align-items:center;gap:6px;padding:4px 12px;border-radius:99px;background:var(--soft);font-size:14px;color:var(--ink)}
+.chip b{color:var(--blue)}
+nav{display:flex;gap:6px;overflow-x:auto;padding:0 max(4vw,14px) 10px;scrollbar-width:thin}
+nav a{flex:none;text-decoration:none;color:var(--blue2);border:2px solid var(--line);border-radius:99px;padding:6px 14px;font-size:15px;font-weight:500}
+nav a.on{background:var(--blue);border-color:var(--blue);color:#fff}
+main{max-width:1180px;margin:0 auto;padding:22px max(4vw,14px) 80px}
+section.view{display:none}section.view.on{display:block}
+.card{border:1px solid var(--line);box-shadow:0 10px 28px rgba(21,23,26,.055);border-radius:16px;padding:clamp(16px,2.6vw,28px);margin:0 0 22px;background:var(--panel);position:relative}
+.card.soft{background:var(--soft);box-shadow:none}
+.tag{display:inline-block;font-family:var(--hf);font-weight:800;font-size:15px;background:var(--yel);color:#1b1b1b;border-radius:8px;padding:2px 10px;margin-bottom:8px}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:22px}
+.grid3{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:14px}
+.mute{color:var(--mute);font-size:14px}
+label{display:block;font-weight:500;margin:12px 0 4px}
+input[type=text],textarea,select{width:100%;font:16px/1.5 "Noto Sans KR",sans-serif;color:var(--ink);background:var(--bg);border:2px solid var(--line);border-radius:12px;padding:10px 12px}
+textarea{min-height:76px;resize:vertical}
+input:focus,textarea:focus,select:focus,button:focus-visible,a:focus-visible{outline:3px solid var(--yel);outline-offset:2px}
+button{font:500 16px "Noto Sans KR",sans-serif;min-height:44px;padding:8px 18px;border-radius:12px;border:2px solid var(--blue);background:var(--blue);color:#fff;cursor:pointer}
+button.ghost{background:transparent;color:var(--blue)}button:disabled{opacity:.5;cursor:default}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-top:12px}
+.opts{display:flex;flex-wrap:wrap;gap:8px}
+.opt{display:inline-flex;align-items:center;gap:8px;border:2px solid var(--line);border-radius:12px;padding:8px 12px;cursor:pointer;min-height:44px;font-weight:400;margin:0;background:var(--bg)}
+.opt:has(input:checked){border-color:var(--blue);background:var(--soft)}
+.opt input{width:18px;height:18px;accent-color:var(--blue)}
+.bars{display:grid;gap:8px;margin-top:8px}
+.bar{display:grid;grid-template-columns:minmax(0,11em) minmax(0,1fr) 3.2em;gap:10px;align-items:center;font-size:14px}
+.bar .tr{height:22px;background:var(--soft);border-radius:6px;overflow:hidden}
+.bar .fl{height:100%;background:var(--accent);border-radius:6px;transition:width .5s}
+.bar .n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.stk{display:flex;height:22px;border-radius:6px;overflow:hidden;background:var(--soft)}
+.stk span{height:100%}
+.wall{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,220px),1fr));gap:10px;margin-top:10px}
+.note{background:light-dark(#fff8db,#2b2a1a);border:1px solid light-dark(#f0dc8a,#5a5530);border-radius:12px;padding:10px 12px;font-size:15px;overflow-wrap:anywhere}
+.note small{display:block;color:var(--mute);font-size:13px;margin-top:4px}
+.q{border-top:1px dashed var(--line);padding:14px 0}
+.q:first-of-type{border-top:0}
+.lv{display:grid;grid-template-columns:repeat(var(--n,3),minmax(0,1fr));gap:8px;margin-top:8px}
+.lv button{background:var(--bg);color:var(--ink);border-color:var(--line);font-size:14px;line-height:1.3;padding:8px}
+.lv button.mine{border-color:var(--blue);background:var(--soft)}
+.lv button.ans{border-color:var(--ok)}
+.res{font-size:14px;margin-top:8px}
+.ok{color:var(--ok);font-weight:700}.bad{color:var(--bad);font-weight:700}
+table{width:100%;border-collapse:collapse;font-size:15px}
+th,td{border:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top}
+th{background:var(--soft);font-weight:700;white-space:nowrap}
+.compass{width:100%;max-width:520px;aspect-ratio:550/400;display:block;margin:auto}
+.hero{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:28px;align-items:center}
+.slogan{font-family:var(--hf);font-weight:800;font-size:clamp(20px,2.4vw,26px);color:var(--blue);line-height:1.35}
+.steps{display:grid;gap:10px;margin:14px 0}
+.step{display:grid;grid-template-columns:4.2em minmax(0,1fr);gap:12px;align-items:start;border:2px solid var(--line);border-radius:14px;padding:12px}
+.step b{font-family:var(--hf);font-weight:800;font-size:18px;color:var(--blue)}
+.order{display:grid;gap:8px;margin-top:10px}
+.slot{display:grid;grid-template-columns:5.5em minmax(0,1fr);gap:10px;align-items:center;border:2px dashed var(--line);border-radius:12px;padding:8px 10px;min-height:52px}
+.slot.full{border-style:solid;border-color:var(--blue)}
+.slot.right{border-color:var(--ok)}.slot.wrong{border-color:var(--bad)}
+.pool{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.pool button{background:var(--bg);color:var(--ink);border-color:var(--line);font-size:14px;text-align:left}
+.plan{display:grid;gap:10px}
+.prow{display:grid;grid-template-columns:5em minmax(0,1fr) minmax(0,1.4fr);gap:8px;align-items:start}
+.prow .h{font-family:var(--hf);font-weight:800;color:var(--blue);padding-top:10px}
+.link{display:flex;align-items:center;gap:8px;padding-left:5em;font-size:14px}
+.link select{width:auto;flex:1;padding:6px 10px;font-size:15px}
+.gal{display:grid;gap:16px}
+.gcard header{position:static;border:0;background:none}
+.gcard h3{color:var(--blue2)}
+.fbl{display:grid;gap:6px;margin-top:8px}
+.big main{font-size:19px}.big .bar{font-size:17px}.big .bar .tr{height:28px}.big .note{font-size:18px}
+.stat{border:1px solid var(--line);background:var(--panel);border-radius:14px;padding:12px 14px}.stat b{display:block;font-size:30px;font-weight:800;letter-spacing:-.03em}
+details.hsec{border:1px solid var(--line);background:var(--panel);border-radius:14px;padding:12px 16px;margin-bottom:12px}details.hsec>summary{cursor:pointer;font-weight:800;font-size:18px}
+.toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 18px;border-radius:12px;opacity:0;transition:opacity .3s;pointer-events:none;z-index:9;max-width:90vw}
+.toast.show{opacity:1}
+.banner{background:var(--yel);color:#1b1b1b;font-size:14px;padding:6px max(4vw,14px)}
+.crit{display:grid;gap:10px}
+.crow{border:2px solid var(--line);border-radius:14px;padding:10px}
+.crow .lvls{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}
+.crow .lvls textarea{min-height:64px;font-size:14px}
+.inline{display:grid;grid-template-columns:minmax(0,1fr) 7em;gap:8px}
+@media(max-width:760px){.hero{grid-template-columns:1fr}.compass{max-width:400px}.crow .lvls{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:600px){.prow{grid-template-columns:1fr}.prow .h{padding-top:0}.link{padding-left:0}.bar{grid-template-columns:minmax(0,1fr) 3em}.bar .tr{grid-column:1/-1;grid-row:2}.lv{grid-template-columns:1fr}table{font-size:13px}}
+@media(prefers-reduced-motion:reduce){.bar .fl{transition:none}}
+</style>
+</head>
+<body>
+<div id="banner" class="banner" hidden>미리보기 모드예요. 응답은 이 브라우저에만 저장되고 다른 선생님과 공유되지 않습니다.</div>
+<header>
+  <div class="top">
+    <a class="home" href="../#tools" aria-label="메인으로"><i>←</i><span><strong data-site="name">선영샘의 수학 실험실</strong><small data-site="englishName">MATHEMATICS LABORATORY</small></span></a>
+    <div class="brand">2026 대구미래역량교육과정 <em>수행평가 워크숍</em></div>
+    <span class="chip">참여 <b id="cnt">0</b>명</span>
+    <span class="chip" id="me">로그인 전</span>
+    <button class="ghost" id="refresh" style="min-height:36px;padding:4px 12px;font-size:14px">새로고침</button>
+  </div>
+  <nav id="nav">
+    <a href="#account">참여하기</a><a href="#intro">연수 안내</a><a href="#s1">1차시 평가 살펴보기</a><a href="#s2">2차시 사례 분석</a><a href="#hess">인지적 요구 수준</a><a href="#dlm">대구학습법</a><a href="#deep">깊이있는 탐구·3개년 연계</a><a href="#s3">3차시 설계 실습</a><a href="#gallery">나눔 갤러리</a>
+  </nav>
+</header>
+<main>
+
+<section class="view" id="v-account">
+  <div class="hero">
+    <div>
+      <h1>수학과 선생님들과 함께 만드는 수행평가 워크숍</h1>
+      <p class="slogan">가르쳐야 할 것을 가르치고, 가르친 것을 평가하고, 평가할 것을 가르친다.</p>
+      <div class="card">
+        <span class="tag">참여하기</span>
+        <form id="f-profile">
+          <label for="p-name">이름</label><input type="text" id="p-name" maxlength="20" required autocomplete="name">
+          <label for="p-school">학교</label><input type="text" id="p-school" maxlength="30" required placeholder="예: 다사고등학교">
+          <label for="p-subject">올해 주로 가르치는 과목</label>
+          <select id="p-subject"><option>공통수학1·2</option><option>대수</option><option>미적분Ⅰ</option><option>확률과 통계</option><option>기하</option><option>미적분Ⅱ</option><option>수학과제 탐구</option><option>진로·융합 선택</option><option>기타</option></select>
+          <div class="row"><button type="submit" id="p-btn">참여 시작</button><span class="mute" id="p-msg"></span></div>
+        </form>
+      </div>
+    </div>
+    <div>
+      <svg class="compass" viewBox="-75 0 550 400" role="img" aria-label="성장 나침반: 핵심 아이디어, 수행지시어, 채점기준, 평가 영역">
+        <circle cx="200" cy="200" r="150" fill="var(--soft)" stroke="var(--blue)" stroke-width="4"/>
+        <circle cx="200" cy="200" r="112" fill="none" stroke="var(--line)" stroke-width="2" stroke-dasharray="4 8"/>
+        <g id="ticks"></g>
+        <polygon points="200,70 222,200 200,186 178,200" fill="var(--blue)"/>
+        <polygon points="200,330 222,200 200,214 178,200" fill="var(--yel)"/>
+        <polygon points="70,200 200,178 186,200 200,222" fill="var(--line)"/>
+        <polygon points="330,200 200,178 214,200 200,222" fill="var(--line)"/>
+        <circle cx="200" cy="200" r="14" fill="var(--panel)" stroke="var(--blue)" stroke-width="4"/>
+        <g font-family="Pretendard, Noto Sans KR, sans-serif" font-weight="800" font-size="20" fill="var(--blue2)" text-anchor="middle">
+          <text x="200" y="36">핵심 아이디어</text><text x="200" y="384">채점기준</text>
+          <text x="-2" y="207">평가 영역</text><text x="406" y="207">수행지시어</text>
+        </g>
+      </svg>
+      <p class="mute" style="text-align:center">성장 나침반: 수업·평가 설계의 공통 기준</p>
+      <div id="people" class="opts" style="justify-content:center"></div>
+    </div>
+  </div>
+</section>
+
+<section class="view" id="v-intro">
+  <h1>연수 안내</h1>
+  <div class="steps">
+    <div class="step"><b>1차시</b><div><b style="font-family:inherit;font-size:16px;color:inherit">대구미래역량교육과정 평가 살펴보기</b><br><span class="mute">교수·학습 및 평가 운영 계획, 평가 영역명, 성장 나침반 3단계 진단</span></div></div>
+    <div class="step"><b>2차시</b><div><b style="font-family:inherit;font-size:16px;color:inherit">대구미래역량교육과정 기반 수행평가 설계 사례 분석</b><br><span class="mute">수행지시어, McTighe 체크리스트, 서·논술형·수학적 모델링·독서 기반 글쓰기 사례, 채점기준의 명확성</span></div></div>
+    <div class="step"><b>심화</b><div><b style="font-family:inherit;font-size:16px;color:inherit">대구학습법: 학습 전략을 활용한 수업·평가 설계</b><br><span class="mute">실천 지표와 성취수준, 수학 수업 사례 10단계, 지표 찾기, QFT 질문형성기법 직접 체험, 관찰과 기록</span></div></div>
+    <div class="step"><b>심화</b><div><b style="font-family:inherit;font-size:16px;color:inherit">인지적 요구 수준과 3개년 연계 설계</b><br><span class="mute">난이도와 인지적 복잡성, 2026 대구형 서·논술형 평가 사례, 개별화를 위한 수학적 탐구 짧은 글쓰기, 수행지시어 사다리, 3개년 연계 유형 6가지, 학년별 예시 순서 맞히기, 우리 학교 3개년 로드맵</span></div></div>
+    <div class="step"><b>3차시</b><div><b style="font-family:inherit;font-size:16px;color:inherit">수행평가 설계 실습</b><br><span class="mute">GRASPS로 과제 설계, 역량 중심 평가 영역, 4단계 채점기준, AI 활용 지침 → 갤러리에서 동료 피드백</span></div></div>
+  </div>
+  <div class="grid2">
+    <div class="card soft"><span class="tag">기본 자료 1</span><h3>대구미래역량교육과정 수학과 각론(고)</h3><p>수업·평가 설계의 공통 기준: 핵심 개념·핵심 아이디어·핵심 질문, 수행지시어, 평가 영역 4개, 4단계 일반적 채점기준</p><p class="mute">평가 영역(요소) 각론 18쪽 · 일반적 채점기준 34쪽~ · 수행지시어 22쪽~</p></div>
+    <div class="card soft"><span class="tag">참고 사이트</span><h3>2026 수학 수행평가 아이디어 아카이브</h3><p>2026학년도 1·2학기 수학 수행평가 사례를 학기, 교육과정, 과목, 지역으로 찾아 비교할 수 있습니다. 교수·학습 및 평가 계획의 수행평가명, 활동 내용, 평가 기준을 확인해 보세요.</p><div class="row" style="margin:0"><a href="https://suhaeng-math.vercel.app/cases" target="_blank" rel="noopener"><button type="button">아카이브 열기</button></a><span class="mute">suhaeng-math.vercel.app</span></div></div>
+    <div class="card soft"><span class="tag">기본 자료 2</span><h3>성장 나침반 톺아보기</h3><p>교수·학습 및 평가 운영 계획 점검을 3단계 수준(명확 / 개선 필요 / 수정 필요)으로 진단하고, 잘못된 예와 개선 방향을 수록</p></div>
+  </div>
+</section>
+
+<section class="view" id="v-s1">
+  <h1>1차시 · 평가 살펴보기</h1>
+  <div class="card soft"><span class="tag">함께 보는 자료</span><h3>2026 수학 수행평가 아이디어 아카이브</h3><p>2026학년도 1·2학기 수학 수행평가 사례를 학기, 교육과정, 과목, 지역으로 찾아 비교할 수 있습니다. 교수·학습 및 평가 계획의 수행평가명, 활동 내용, 평가 기준을 확인해 보세요.</p><div class="row" style="margin:0"><a href="https://suhaeng-math.vercel.app/cases" target="_blank" rel="noopener"><button type="button">아카이브 열기</button></a><span class="mute">suhaeng-math.vercel.app</span></div></div>
+  <div class="grid2">
+    <div class="card"><span class="tag">활동 1</span><h3>우리 학교 수행평가 유형은?</h3><p class="mute">올해 운영한 유형을 모두 고르세요. 학교알리미 공개 평가계획 기반 유형 분포처럼 우리 연수실의 분포를 함께 봅니다.</p>
+      <div class="opts" id="ptype-opts"></div><div class="row"><button id="ptype-save">제출</button></div>
+      <div class="bars" id="ptype-res"></div></div>
+    <div class="card"><span class="tag">활동 2</span><h3>수행평가 영역명 공유</h3><p class="mute">영역명만 보고도 학생이 무엇을 해 보여야 하는지 알 수 있나요? 우리 학교 영역명 하나를 적어 주세요.</p>
+      <input type="text" id="parea-in" maxlength="80" placeholder="예: 함수와 그래프를 이용한 수학적 모델링하기">
+      <p class="mute" style="margin-top:6px">예: ‘독서 활동’ → ‘행렬과 경우의 수를 활용하여 독서에서 찾은 관계를 분석하고 보고서 작성하기’</p>
+      <div class="row"><button id="parea-save">공유</button></div>
+      <div class="wall" id="parea-res"></div></div>
+  </div>
+  <div class="card"><span class="tag">활동 3</span><h3>성장 나침반 3단계로 우리 계획 진단하기</h3><p class="mute">우리 학교 교수·학습 및 평가 운영 계획을 떠올리며 항목마다 명확 / 개선 필요 / 수정 필요를 고르세요. 오른쪽 막대는 연수실 전체 결과입니다.</p>
+    <div id="diag"></div><div class="row"><button id="diag-save">진단 제출</button></div></div>
+</section>
+
+<section class="view" id="v-s2">
+  <h1>2차시 · 설계 사례 분석</h1>
+  <div class="card"><span class="tag">활동 1</span><h3>사고의 층위를 결정하는 수행지시어</h3><p class="mute">각 문항의 수행지시어가 요구하는 인지 수준을 고르면 정답과 연수실 응답 분포가 보입니다.</p><div id="quiz"></div></div>
+  <div class="card"><span class="tag">활동 1-2</span><h3>빈칸에 알맞은 수행지시어는?</h3><p class="mute">각론의 수행지시어 15개 가운데, 문항이 학생에게 요구하는 수행과 가장 잘 맞는 것을 고르세요. 경계가 겹치는 지시어도 있으니 해설을 보며 이야기 나눠 보세요.</p><div id="vq"></div></div>
+  <div class="grid2">
+    <div class="card soft"><span class="tag">각론의 수행지시어</span>
+      <div style="overflow-x:auto"><table style="font-size:14px"><tbody id="vt"></tbody></table></div><p class="mute">출처: 대구미래역량교육과정 수학과 각론</p></div>
+    <div class="card soft"><span class="tag">과제 점검 세 가지 질문</span>
+      <div class="steps" style="margin:0"><div class="step"><b>하나</b><div>과제가 성취기준의 핵심 수행을 실제로 요구하나요? 함수의 성질을 이해하는 평가인데 책의 줄거리만 요약하게 한다면 이해를 확인하기 어렵습니다.</div></div>
+      <div class="step"><b>둘</b><div>평가 형식이 적절한가요? 식을 세우고 근거를 설명하는 것을 보고 싶다면 그 과정이 남는 응답란이나 짧은 구술 확인을 마련합니다.</div></div>
+      <div class="step"><b>셋</b><div>적절한 도전이 있나요? 수치만 바꾸기보다 조건을 바꾸면 결과가 어떻게 달라지는지, 어떤 설명이 타당한지 묻습니다. 배우지 않은 내용을 스스로 찾아야만 해결하도록 과도하게 높이지는 않습니다.</div></div></div>
+      <p class="mute">‘비교하라’면 무엇을 기준으로 공통점과 차이점을 보일지, ‘설명하라’면 결론 반복을 넘어 이유를 근거와 연결해야 함을 수업에서 연습합니다.</p></div>
+  </div>
+  <div class="card"><span class="tag">활동 1-3</span><h3>모델링 과제의 평가 영역 짝짓기</h3><p class="mute">각론의 평가 영역 4개가 모델링 과제에서는 어떤 모습으로 나타날까요? (연결·정보처리 역량은 이 과정에 통합되어 드러납니다.)</p><div id="area4"></div></div>
+  <div class="grid2">
+    <div class="card"><span class="tag">활동 2</span><h3>채점기준 다시 쓰기: 관찰 가능성 테스트</h3>
+      <p>과제: 실생활 속 다항식 인수분해 사례 탐구 발표.<br>“만점 받으려면 어떻게 해야 하나요?”에 답할 수 있도록, 눈으로 확인 가능한 구체적 행동으로 바꿔 보세요.</p>
+      <label for="rw-item">바꿀 기준</label><select id="rw-item"></select>
+      <label for="rw-in">관찰 가능한 기준으로 다시 쓰기</label><textarea id="rw-in" maxlength="200"></textarea>
+      <div class="row"><button id="rw-save">공유</button><button class="ghost" id="rw-hint">연수 자료 예시 보기</button></div>
+      <p class="note" id="rw-hint-box" hidden></p>
+      <div id="rw-res"></div></div>
+    <div class="card"><span class="tag">활동 3</span><h3>수행평가 체크리스트 (McTighe)</h3><p class="mute">내가 최근 운영한 수행평가 과제 하나를 떠올리고, 해당하는 항목을 고르세요. 막대는 연수실에서 ‘그렇다’고 답한 비율입니다.</p>
+      <div id="mct"></div><div class="row"><button id="mct-save">제출</button></div>
+      <p class="mute">출처: McTighe, J. (2014). Performance Task Review Criteria. 재구성</p></div>
+  </div>
+  <div class="card soft"><span class="tag">사례 살펴보기</span>
+    <div class="grid3">
+      <div><h3>사례1. 서·논술형</h3><p>대구형 서·논술형 평가, 예시 답안과 상세 채점기준. 학생부 기록을 위한 개별화는 학생마다 다른 시험지가 아니라, 같은 개념에서도 달라지는 처음 예상한 이유·선택한 전략·수정한 지점·확장한 질문이 남는 활동을 설계하는 것</p></div>
+      <div><h3>사례2~5. 수학적 모델링</h3><p>이차함수 모델링(1학기), GeoGebra 데이터 모델링(2학기), 제한된 AI 활용의 고민</p></div>
+      <div><h3>사례6. 독서 기반 글쓰기</h3><p>행렬과 경우의 수, 3학년 심화수학1. 출발점은 책이지만 평가할 핵심은 학생이 수학으로 무엇을 했는가. 책에서 생긴 질문이 행렬의 표현, 경우의 수의 분류, 행렬 곱의 의미, 조건에 따른 결론으로 이어져야 합니다.</p></div>
+    </div>
+    <h3 style="margin-top:12px">GRASPS 모델 (Wiggins & McTighe, 2012)</h3>
+    <table><tbody>
+      <tr><th>Goal 평가 목표</th><td>핵심 아이디어를 이해한 모습. 측정하려는 개념적 관계에 대한 이해</td></tr>
+      <tr><th>Role 학생의 역할</th><td>과제를 하는 의미를 부여하는 직업적·기능적 역할 (예: 당신은 과학 연구원이다)</td></tr>
+      <tr><th>Audience 청중</th><td>결과물을 평가하거나 보게 될 대상 (예: 고객, 타깃 청중)</td></tr>
+      <tr><th>Situation 상황</th><td>학생들이 처한 도전적이고 실제적인 맥락</td></tr>
+      <tr><th>Product 결과물</th><td>만들거나 발표할 최종 산출물의 형태</td></tr>
+      <tr><th>Standards 평가 준거</th><td>결과물·수행이 성공적이라고 평가받기 위한 구체적 기준</td></tr>
+    </tbody></table>
+  </div>
+</section>
+
+<section class="view" id="v-hess">
+  <h1>인지적 요구 수준 · 서논술형과 수행지시어</h1>
+  <div class="grid2">
+    <div class="card soft"><span class="tag">난이도 ≠ 인지적 복잡성</span>
+      <div class="grid2" style="gap:12px"><div><h3>난이도</h3><p>숫자의 크기<br>지문의 길이<br>조건의 개수</p></div><div><h3>인지적 복잡성</h3><p>인지적 요구 수준</p></div></div>
+      <p><b>수행지시어</b>는 학생이 도달해야 할 사고의 흐름과 수행 방식을 명확히 안내하는 수행동사로, 교육과정의 성취기준과 내용 체계에서 요구하는 인지적 사고와 실행 방향을 구체적이고 일관성 있게 표현한다.</p></div>
+    <div class="card soft"><span class="tag">대구형 서·논술형 수행지시어 예시</span>
+      <table><tbody><tr><th>나열하시오</th><td>설명 없이 일련의 간단한 답을 말하거나 글을 제시합니다.</td></tr><tr><th>추론하시오</th><td>주어진 정보를 바탕으로 논리적인 결론이나 의미를 도출합니다.</td></tr><tr><th>분석하시오</th><td>현상이나 자료를 부분으로 나누어 구조와 관계를 파악합니다.</td></tr><tr><th>방안을 모색하시오</th><td>문제 해결을 위해 창의적인 대안이나 방안을 제시합니다.</td></tr></tbody></table>
+      <p class="mute">출처: 2026년 대구형 서논술형 평가 문항(중3 사회)</p></div>
+  </div>
+  <div class="card"><span class="tag">활동 1</span><h3>난이도일까, 인지적 복잡성일까?</h3><p class="mute">문항을 이렇게 고치면 무엇이 올라가는지 골라 보세요.</p><div id="cx"></div></div>
+  <div class="card"><span class="tag">활동 2 · 서·논술형 평가 사례</span><h3>2026학년도 대구형 서·논술형 평가 (고1 공통수학1)</h3>
+    <p class="mute">실제 문항을 보며 소문항마다 수행지시어가 무엇을 요구하는지, 주로 어떤 평가 영역을 보는지 골라 보세요. 정답이 정해진 활동이 아니라 연수실의 생각을 모으는 활동입니다. 소문항 아래에서 예시 답안을 펼쳐 볼 수 있습니다.</p>
+    <table style="margin-bottom:14px"><tbody><tr><th>구하시오</th><td>문제에서 요구하는 답을 제시하고, 풀이 과정에서 관련 단계를 보여 줍니다.</td></tr><tr><th>표현하시오</th><td>수학 용어, 기호, 표, 그래프 등을 사용하여 나타냅니다. 관련 개념 또는 주장을 정확하고 체계적으로 표현합니다.</td></tr><tr><th>~임을 보이시오</th><td>문제에서 제시된 결론이 도출되는 과정을 보여 줍니다.</td></tr><tr><th>설명하시오</th><td>이유나 원인 등에 대해 근거를 들어 자세히 기술합니다.</td></tr></tbody></table>
+    <h3>1. 상자 설계 [총 50점]</h3>
+    <div class="grid2" style="gap:12px"><div class="note" style="background:var(--soft);border-color:var(--line)"><b>&lt;자료1&gt;</b> K 반도체 회사는 물에 닿으면 손상될 수 있는, 한 모서리의 길이가 x cm인 정육면체 모양의 부품을 안전하게 배송하기 위해 상자 A를 제작하려고 한다. 상자 A는 부품의 가로, 세로, 높이에 각각 a cm, b cm, 1 cm의 여유 길이를 더한 직육면체 모양으로, 가로·세로·높이는 각각 (x+a) cm, (x+b) cm, (x+1) cm이다. (단, a, b는 양의 상수)<br>상자 A의 부피(cm³) V<sub>A</sub>(x) = x³ + 6x² + 11x + 6 (단, 상자의 두께는 무시한다.)</div>
+    <div class="note" style="background:var(--soft);border-color:var(--line)"><b>&lt;자료2&gt;</b> 상자 B의 밑면은 상자 A의 밑면과 크기와 모양이 완전히 같도록 설계되었다. 다만, 부품 위쪽 공간에 방습제와 완충재를 추가로 넣을 수 있도록 상자 B의 높이는 상자 A의 높이와 다르게 설계되었다.<br>상자 B의 부피(cm³) V<sub>B</sub>(x) = x³ + px² + qx + 18 (단, p, q는 상수)</div></div>
+    <div id="seo1"></div>
+    <h3 style="margin-top:18px">2. 축제 기념품 판매 [총 50점]</h3>
+    <div class="grid2" style="gap:12px"><div class="note" style="background:var(--soft);border-color:var(--line)"><b>&lt;자료1&gt;</b> H 고등학교 축제에서 학생회는 기념품 판매 수입을 행사 운영비로 활용하기 위해 적절한 판매 가격을 정하려고 한다. 기념품 1개의 판매 가격을 100x원으로 정했을 때 예상 판매량(개)은<br>Q(x) = −20x + 400 (단, 0 &lt; x ≤ 20)<br>총 예상 수입(원) R(x) = 100x·Q(x) (단, 0 &lt; x ≤ 20)</div>
+    <div class="note" style="background:var(--soft);border-color:var(--line)"><b>&lt;자료2&gt;</b> 축제 운영에는 최소 350,000원의 판매 수입이 필요하고, 체험 재료를 추가로 준비하려면 392,000원 이상이 필요하다. 동문회가 같은 가격으로 기념품을 k개 구매하면 전체 예상 판매량은 Q(x) + k, 총 예상 수입(원)은<br>E(x) = 100x(Q(x) + k) (단, 0 &lt; x ≤ 20)</div></div>
+    <div id="seo2"></div>
+    <p class="mute">출처: 2026학년도 대구형 서·논술형 평가 문제지·예시 답안(고1 공통수학1)</p></div>
+  <div class="card"><span class="tag">사례 · 서·논술형 개별화가 어려울 때</span><h3>수학적 탐구 짧은 글쓰기 더하기: 「수학으로 묻는 지식이론」</h3>
+    <p>공통 문항으로 치르는 서·논술형 평가는 답안이 비슷해 학생부의 개별 기록이 어렵습니다. 이때 수학 활동 뒤에 짧은 성찰 글쓰기를 붙이면, 같은 문항에서도 <b>처음 판단, 판단을 바꾼 근거·반례, 믿을 수 있는 조건</b>이 학생마다 달라져 개별 기록의 근거가 됩니다.</p>
+    <div class="row" style="margin:0 0 12px"><a href="https://kimsun0edu.github.io/math/ib-aa-tok/" target="_blank" rel="noopener"><button type="button">사례 페이지 열기</button></a><span class="chip">접근 번호 <b>3996</b></span><span class="mute">IB AA · 지식이론(TOK)</span></div>
+    <div class="grid2" style="gap:14px">
+      <div><h3>학생이 하는 흐름</h3><div class="steps" style="margin:0">
+        <div class="step"><b>①</b><div><b style="font-family:inherit;font-size:15px;color:inherit">수학 질문과 실험</b> 15개 탐구 활동 중 하나에서 실험하고 결과를 ‘성찰의 근거’로 기록 (예: n² + n + 41은 모든 자연수 n에 대해 소수인가? / 오차가 작은 모델이 더 좋은 모델인가? / 가중치를 바꾸면 1등이 바뀌는가?)</div></div>
+        <div class="step"><b>②</b><div><b style="font-family:inherit;font-size:15px;color:inherit">TOK 성찰</b> 지식 질문 하나를 고르고, 실험 기록을 근거로 문장 틀 채우기 + 다른 관점 쓰기</div></div>
+        <div class="step"><b>③</b><div><b style="font-family:inherit;font-size:15px;color:inherit">스스로 점검 → 성찰 보고서</b> 네 가지 기준으로 점검하고, 보고서를 복사해 제출</div></div></div></div>
+      <div><h3>짧은 글쓰기 문장 틀</h3><p class="note">나는 처음에 <b>___</b>라고 판단했다. 그러나 <b>___</b>라는 근거·반례를 검토하면서 판단을 수정했다. 따라서 이 지식은 <b>___</b>라는 조건에서 신뢰할 수 있으며, <b>___</b>까지 확대하여 주장하기는 어렵다.</p>
+        <table style="font-size:14px"><tbody><tr><th>수학 사례의 정확성</th><td>실험·계산 결과를 정확하게 제시했다.</td></tr><tr><th>근거의 타당성</th><td>판단을 바꾼 근거나 반례가 결론을 실제로 뒷받침한다.</td></tr><tr><th>다른 관점의 검토</th><td>나와 다른 입장이나 다른 지식 영역의 관점을 검토했다.</td></tr><tr><th>결론의 적용 조건</th><td>어떤 조건에서 믿을 수 있고, 어디까지는 확대할 수 없는지 밝혔다.</td></tr></tbody></table>
+        <p class="mute">이 활동에서 기르는 대구학습법 실천 지표: 고03비판-03 · 고01경청-01 · 고04성찰-04</p></div></div>
+    <h3 style="margin-top:14px">해 보기: 수학 질문을 지식 질문으로 바꾸기</h3>
+    <div style="overflow-x:auto"><table style="font-size:14px"><thead><tr><th>수학 질문</th><th>TOK 지식 질문</th></tr></thead><tbody id="br-tbl"></tbody></table></div>
+    <p class="mute" style="margin-top:10px">위 서·논술형 문항(예: 2(5) 판매 가격과 판별식) 뒤에 붙일 짧은 글쓰기 질문을 만들어 공유해 보세요.</p>
+    <div class="grid2" style="gap:10px"><input type="text" id="br-m" maxlength="120" placeholder="수학 질문 (예: 392,000원 이상이 되는 판매 가격이 존재하는가?)" aria-label="수학 질문"><input type="text" id="br-k" maxlength="160" placeholder="지식 질문 (예: 모델이 알려 준 최적 가격을 현실에서도 믿을 수 있는가?)" aria-label="지식 질문"></div>
+    <div class="row"><button id="br-save">공유</button></div><div class="wall" id="br-res"></div></div>
+  <div class="card"><span class="tag">활동 3</span><h3>수행지시어 사다리 만들기</h3><p class="mute">성취기준 하나를 골라, 상자 설계 문항처럼 인지적 요구가 한 단계씩 올라가는 문항 3개를 써 보세요. 수행지시어에 밑줄을 긋는다는 생각으로요.</p>
+    <label for="ld-std">성취기준</label><input type="text" id="ld-std" maxlength="160" placeholder="예: [10공수2-02-03] 함수의 그래프를 이용하여 ...">
+    <label for="ld-q0">문항 1 (개념·기능 확인)</label><textarea id="ld-q0" maxlength="300"></textarea>
+    <label for="ld-q1">문항 2 (근거를 들어 판단·설명)</label><textarea id="ld-q1" maxlength="300"></textarea>
+    <label for="ld-q2">문항 3 (비교·일반화·확장)</label><textarea id="ld-q2" maxlength="300"></textarea>
+    <div class="row"><button id="ld-save">공유</button></div><div class="wall" id="ld-res"></div></div>
+</section>
+
+<section class="view" id="v-dlm">
+  <h1>대구학습법 · 학습 전략을 활용한 수업·평가 설계</h1>
+  <p class="mute">2026 대구미래교육콘퍼런스 「깊이 있는 탐구, 성장을 돕는 평가」 발표 자료를 재구성했습니다.</p>
+  <div class="grid2">
+    <div class="card soft"><span class="tag">실천 지표와 성취수준</span>
+      <table><thead><tr><th></th><th>성취수준</th><th>실천 지표</th></tr></thead><tbody>
+      <tr><th>무엇을 말하나</th><td>무엇을 얼마나 할 수 있는가</td><td>어떻게 배우는가</td></tr>
+      <tr><th>표현 방식</th><td>도달 정도 (공통수학: A~E)</td><td>관찰 가능한 행동 문장</td></tr>
+      <tr><th>내용교과에서</th><td>내용 중심</td><td>‘어떻게’의 축</td></tr></tbody></table>
+      <p style="margin-top:10px"><b>수학에서 찾는 법</b> 성취기준의 명사가 아니라, 성취수준을 끌어올리는 <b>동사</b>에서 지표를 찾습니다. 예: ‘그 이유를 설명할 수 있다’ → 고01표현-05</p>
+      <p class="mute">실천 지표는 점수를 매기지 않는 관찰 지표입니다. 수준은 루브릭으로 교사가 판단하고, 지표는 그 근거가 되는 행동을 어디서 볼지 알려 줍니다.</p></div>
+    <div class="card soft"><span class="tag">같은 기능, 깊어지는 지표</span><h3>세부 기능 「비판적 사고」</h3>
+      <div class="steps" style="margin:6px 0"><div class="step"><b>초</b><div><b style="font-family:inherit;font-size:15px;color:inherit">초03비판-04</b> 생각이나 의견이 적절한지 평가한다</div></div>
+      <div class="step"><b>중</b><div><b style="font-family:inherit;font-size:15px;color:inherit">중03비판-02</b> 다양한 관점에서 아이디어를 검토한다</div></div>
+      <div class="step"><b>고</b><div><b style="font-family:inherit;font-size:15px;color:inherit">고03비판-02</b> 다양한 관점에서 아이디어를 비교 및 분석하고 타당성을 판단한다</div></div></div>
+      <p class="mute">학교급이 올라가며 지표가 깊어지는 것이 비계, 같은 세부 기능이 교과를 넘나드는 것이 전이입니다. 목적: 비계 설정, 지식의 전이, 메타인지 함양.</p></div>
+  </div>
+  <div class="card"><span class="tag">수학 수업 사례 · 내 수업 적용하기 10단계</span>
+    <p><b>공통수학2</b> [10공수2-01-03] 점과 직선 사이의 거리 · [10공수2-01-04] 원의 방정식 · 핵심 개념: 모델링 · 표현 · 타당성<br><b>탐구 질문</b> 법의 문장은 어떻게 식이 될까? 그 식은 현실을 얼마나 담을까? 그 한계를 따져 본다.</p>
+    <div class="grid3" id="ten"></div></div>
+  <div class="card"><span class="tag">활동 1</span><h3>평가 기준의 동사에서 지표 찾기</h3><p class="mute">루브릭 기준(채점의 언어)이나 수업 장면에 맞닿는 실천 지표(배움 과정의 언어)를 고르세요. 억지로 모두 잇지 않고 문장이 맞닿는 곳만 잇습니다.</p><div id="ind"></div></div>
+  <div class="card"><span class="tag">활동 2</span><h3>QFT(질문형성기법) 직접 체험하기</h3>
+    <p class="mute">학생이 되어 6단계를 따라가 보세요. 2단계가 확산, 3·4단계가 수렴입니다. QFT는 목적이 아니라 기능을 연습시키는 도구입니다.</p>
+    <div class="q"><h3>1 · 출발 자료 (진술문)</h3><p class="slogan" style="font-size:22px">학교 출입문으로부터 50m, 학교 경계로부터 200m</p><p class="mute">“지금은 답을 찾는 시간이 아닙니다.” 출발 자료는 질문이 아니라 진술문입니다. 자료가 질문이면 학생은 질문을 만들기보다 답하려 하기 때문입니다.</p></div>
+    <div class="q"><h3>2 · 질문 생성 <span class="mute" style="font-family:inherit;font-size:14px">고03창의-07 · 고03창의-01</span></h3>
+      <p class="note">규칙: 좋은 질문·나쁜 질문은 없다 · 물음표로 끝나면 모두 올린다 · 판단·설명 없이</p>
+      <div class="inline" style="grid-template-columns:minmax(0,1fr) auto"><input type="text" id="qf-in" maxlength="120" placeholder="예: 왜 하필 50m일까?" aria-label="질문"><button id="qf-add">올리기</button></div>
+      <p class="res" id="qf-n"></p><div class="wall" id="qf-res"></div></div>
+    <div class="q"><h3>3 · 질문 다듬기 <span class="mute" style="font-family:inherit;font-size:14px">고03비판-02</span></h3>
+      <p>“분류 기준은 여러분이 정합니다.” 교사 시범 기준 하나: <b>지도에서 찾아보면 끝나는 질문인가요, 계산하고 판단해야 하는 질문인가요?</b></p>
+      <div class="inline" style="grid-template-columns:minmax(0,1fr) auto"><input type="text" id="qc-in" maxlength="120" placeholder="나(우리 모둠)의 분류 기준" aria-label="분류 기준"><button id="qc-add">공유</button></div><div class="wall" id="qc-res"></div></div>
+    <div class="q"><h3>4 · 질문 순위 정하기 <span class="mute" style="font-family:inherit;font-size:14px">고03창의-07</span></h3>
+      <p class="mute">“오늘 수학 시간에 다룰 질문 하나를 고르죠. 기준부터 우리가 정해요.” 2단계 질문 카드의 ‘이 질문 고르기’를 눌러 한 표를 주세요.</p><div class="bars" id="qv-res"></div></div>
+    <div class="q"><h3>5 · 다음 단계 논의: 식으로 표현해 판정 <span class="mute" style="font-family:inherit;font-size:14px">고01표현-06 · 고03비판-02</span></h3>
+      <p>1칸 = 10m · 가게 (x₁, y₁) · 출입문 (p, q) · 경계 ax + by + c = 0</p>
+      <p class="slogan" style="font-size:20px;font-family:'Noto Sans KR',serif;font-weight:700">(x₁ − p)² + (y₁ − q)² ≤ 5² &nbsp;&nbsp; |ax₁ + by₁ + c| / √(a² + b²) ≤ 20</p>
+      <p><b>실제는?</b> 출입문이 여러 개라면? 경계가 직선이 아니라면? 모델의 한계를 묻는 순간 비판적 사고가 작동합니다.</p></div>
+    <div class="q"><h3>6 · 배움 되돌아보기</h3><p class="mute">지표 문장으로 스스로 점검하세요. 판정이 아니라 자기 점검입니다.</p>
+      <div class="opts" id="qs-opts" style="display:grid"></div>
+      <label for="qs-in">이 방법을 어디에 또 쓸까요? (전이)</label><input type="text" id="qs-in" maxlength="120">
+      <div class="row"><button id="qs-save">제출</button></div><div class="wall" id="qs-res"></div></div>
+  </div>
+  <div class="card soft"><span class="tag">관찰하고, 기록한다</span>
+    <div class="grid3"><div class="note" style="background:var(--panel)"><b>관찰 메모</b><br>수업 중 단계별 관찰 포인트를 지표 코드와 함께 체크</div><div class="note" style="background:var(--panel)"><b>근거 확인</b><br>질문 카드 · 성찰지 · 탐구 결과물</div><div class="note" style="background:var(--panel)"><b>학생부 기재</b><br>코드가 아니라 관찰된 학생 행동으로 서술</div></div>
+    <p style="margin-top:12px"><b>기재 문장 예시</b><br>학교 주변 상점의 교육환경보호구역 해당 여부를 탐구하며 여러 방향으로 질문을 생성함. 모둠에서 질문의 특성을 비교·분석하여 분류 기준을 스스로 세우고, 그 기준에 따라 질문을 분류함. <span class="mute">[고03비판-02]</span> 분류한 질문 가운데 탐구할 질문을 선정하여 탐구의 초점을 좁힘. <span class="mute">[고03창의-07]</span> 두 점 사이의 거리와 점과 직선 사이의 거리 개념과 기호를 상황에 맞게 사용하여 법에서 정한 거리 조건을 식으로 나타냄. <span class="mute">[고01표현-06]</span> 계산한 거리를 근거로 보호구역 해당 여부를 판단하고, 수학적 모델의 가정과 실제 현장 조건을 비교하여 모델의 한계를 설명함. <span class="mute">[고01표현-05]</span></p></div>
+</section>
+
+<section class="view" id="v-deep">
+  <h1>깊이있는 탐구형 수행평가와 3개년 연계 설계</h1>
+  <div class="card soft"><span class="tag">‘깊이있는 탐구형 수행평가’란?</span>
+    <p>교과 역량을 기르기 위해 <b>핵심 아이디어, 핵심 개념을 중심으로 다양한 성취기준을 유기적으로 연결</b>하여 학습자의 깊이있는 배움을 이끄는 탐구 중심 수행 과제를 설계하여, 수업 시간 내 <b>형성평가를 통해 학생의 성장 과정을 확인하고 피드백</b>을 통해 학생의 성장을 지원하는 평가 방식</p>
+    <p class="mute">※ 설계 시 교과 전문가인 교과협의회를 통해 협의 후 학업성적관리위원회 심의를 통해 결정</p></div>
+  <div class="card soft"><span class="tag">3개년 연계 수행평가 설계 유형 6가지</span><p class="mute">대표 수행평가(표준 수행과제)를 학년이 올라갈수록 어떻게 키울지 정하는 여섯 가지 방법입니다. 카드를 눌러 학년별 흐름을 확인하세요.</p><div class="grid3" id="dt-cards"></div></div>
+  <div class="grid2">
+    <div class="card"><span class="tag">활동 1</span><h3>유형 알아맞히기</h3><p class="mute">3개 학년의 흐름만 보고 어떤 연계 유형인지 골라 보세요.</p><div id="tq"></div></div>
+    <div class="card"><span class="tag">활동 2</span><h3>우리 학교에서 시도할 유형은?</h3><p class="mute">수학과에서 가장 먼저 시도해 보고 싶은 유형을 2개까지 고르세요.</p>
+      <div class="opts" id="dtype-opts"></div><div class="row"><button id="dtype-save">제출</button></div>
+      <div class="bars" id="dtype-res"></div></div>
+    <div class="card"><span class="tag">활동 3</span><h3>수학과 예시 순서 맞히기</h3><p class="mute">아래 6개 수행평가 영역명을 1학년 1학기부터 3학년 2학기까지 순서대로 눌러 배치해 보세요. 탐구 주도성, 맥락, 평가요소가 어떻게 변하는지가 단서입니다.</p>
+      <div class="order" id="ord-slots"></div><div class="pool" id="ord-pool"></div>
+      <div class="row"><button id="ord-check">채점</button><button class="ghost" id="ord-reset">다시</button><span id="ord-msg" class="res"></span></div>
+      <div class="res" id="ord-stat"></div></div>
+  </div>
+  <div class="card soft" id="ex-table" hidden><span class="tag">예시 전체 보기</span>
+    <div style="overflow-x:auto"><table><thead><tr><th>학년·학기</th><th>과목</th><th>수행평가 영역명</th><th>과제 설명</th></tr></thead><tbody id="ex-body"></tbody></table></div>
+    <ul>
+      <li><b>탐구 주도성</b>: (1학년) 교사가 주제와 데이터 제공 → (2학년) 교사가 주제만 제시 → (3학년) 자유 탐구</li>
+      <li><b>맥락의 확장</b>: (1학년) 학급 또는 학교 → (2학년) 지역 또는 국가 → (3학년) 세계</li>
+      <li><b>평가요소의 이동</b>: (1학년) 수학적 개념의 정확성 → (2학년) 수학적 추론 과정의 타당성 → (3학년) 개인 탐구 및 성찰</li>
+    </ul><p class="mute">출처: 교육과정 설계·성찰 주간 운영 도움자료</p></div>
+  <div class="card"><span class="tag">활동 4</span><h3>우리 학교 수학과 3개년 연계 로드맵 그리기</h3>
+    <p class="mute">학기마다 과목과 수행평가 영역명을 적고, 다음 학기로 넘어갈 때 어떤 연계 유형으로 키울지 고르세요. 공유하면 나눔 갤러리에 올라갑니다. 작성 중인 내용은 이 기기에 자동 저장됩니다.</p>
+    <label for="pl-title">로드맵 이름</label><input type="text" id="pl-title" maxlength="60" placeholder="예: 데이터로 세상을 읽는 3년">
+    <div class="plan" id="plan" style="margin-top:12px"></div>
+    <label for="pl-note">3년 동안 학생이 어떻게 성장하길 바라나요?</label><textarea id="pl-note" maxlength="400"></textarea>
+    <div class="row"><button id="pl-save">갤러리에 공유</button><button class="ghost" id="pl-ex">예시로 채워 보기</button></div></div>
+</section>
+
+<section class="view" id="v-s3">
+  <h1>3차시 · 수행평가 설계 실습</h1>
+  <p class="mute">작성 중인 내용은 이 기기에 자동 저장됩니다. 완성되면 갤러리에 공유해 동료 선생님의 피드백을 받아 보세요.</p>
+  <div class="grid2">
+    <div class="card"><span class="tag">1. 과제 개요</span>
+      <label for="d-title">과제명 (수행평가 영역명)</label><input type="text" id="d-title" maxlength="80">
+      <label for="d-target">대상 학년·과목</label><input type="text" id="d-target" maxlength="40" placeholder="예: 1학년 공통수학2">
+      <label for="d-std">성취기준</label><textarea id="d-std" maxlength="400"></textarea>
+      <label for="d-idea">핵심 아이디어</label><textarea id="d-idea" maxlength="400"></textarea>
+      <label>평가 영역 (각론 평가 영역 4개)</label><p class="mute" style="margin:0 0 6px">연결·정보처리 역량은 이 과정에 통합되어 드러납니다.</p><div class="opts" id="d-comp"></div>
+      <label for="d-verb">수행지시어</label><input type="text" id="d-verb" maxlength="80" placeholder="예: 해결하시오, 판단하고 근거를 설명하시오">
+      <div class="opts" id="d-verbs" style="margin-top:6px"></div>
+      <p class="mute" style="margin-top:8px">수행지시어마다 보는 것: 구하다 → 계산 과정 · 그리다 → 꼭짓점과 절편, 축 · 판단하다 → 기준과 결론 · 설명하다 → 둘을 연결한 이유</p>
+      <label for="d-skill">핵심 기능과 연결되는 실천 지표 (대구학습법)</label><input type="text" id="d-skill" maxlength="160" placeholder="예: 논리적 표현 · 비판적 사고 / 고01표현-05, 고03비판-02">
+      <label for="d-strat">학습 전략과 명시적 지도 (설명 · 시범 · 연습)</label><input type="text" id="d-strat" maxlength="160" placeholder="예: QFT(질문형성기법)로 질문 만들기 → 식으로 표현 → 모델 검토"></div>
+    <div class="card"><span class="tag">2. GRASPS 과제 설계</span><div id="d-grasps"></div></div>
+  </div>
+  <div class="card"><span class="tag">3. 4단계 채점기준 (루브릭)</span><p class="mute">각론의 일반적 채점기준을 적용해, 수준 사이의 질적인 차이를 관찰 가능한 행동으로 기술하세요.</p>
+    <p class="note">각론의 4단계(매우 높음 · 높음 · 보통 · 낮음)는 ‘잘함/못함’이 아니라 수행 특성의 질적 차이입니다. 예) 의사소통 ‘매우 높음’: 논리적으로 조직한 구조, 일관성 있는 설명, 다양한 표현 형식의 유연한 변환 / ‘보통·낮음’: 설명이 일관되지 않거나 수학 용어 사용에 오류. 기준을 학생에게 미리 공개하면 피드백 도구가 됩니다.</p>
+    <div class="crit" id="d-crit"></div><div class="row"><button class="ghost" id="d-addcrit">평가 요소 추가</button></div></div>
+  <div class="grid2">
+    <div class="card"><span class="tag">4. AI 활용 지침</span><p class="mute">학생에게 안내할 항목을 고르세요.</p><div class="opts" id="d-ai" style="display:grid"></div>
+      <label for="d-ai2">추가 지침</label><input type="text" id="d-ai2" maxlength="120"></div>
+    <div class="card"><span class="tag">5. 체크리스트로 점검</span><div class="opts" id="d-mct" style="display:grid"></div><p class="res" id="d-score"></p></div>
+  </div>
+  <div class="row"><button id="d-save">갤러리에 공유</button><button class="ghost" id="d-copy">텍스트로 복사</button><span class="mute" id="d-msg"></span></div>
+  <textarea id="d-copybox" hidden readonly style="margin-top:10px;min-height:200px"></textarea>
+</section>
+
+<section class="view" id="v-gallery">
+  <h1>나눔 갤러리</h1>
+  <p class="mute">선생님들이 공유한 수행평가 설계와 3개년 로드맵입니다. 좋아요와 피드백을 남겨 주세요.</p>
+  <div class="row" style="margin:0 0 14px"><select id="g-filter" style="width:auto"><option value="all">전체</option><option value="design">수행평가 설계</option><option value="plan3">3개년 로드맵</option></select></div>
+  <div class="gal" id="gal"></div>
+  <div class="card" style="margin-top:24px"><span class="tag">질문·소감</span><h3>연수에 대한 질문이나 소감을 남겨 주세요</h3>
+    <textarea id="qna-in" maxlength="300"></textarea><div class="row"><button id="qna-save">남기기</button></div><div class="wall" id="qna-res"></div></div>
+</section>
+
+<section class="view" id="v-host">
+  <div id="h-lock" class="card" style="max-width:440px;margin:40px auto"><span class="tag">진행자 전용</span><h2>모아보기</h2><p class="mute">진행자 비밀번호를 입력하세요.</p>
+    <form id="h-form" class="row"><input type="password" id="h-pw" inputmode="numeric" aria-label="진행자 비밀번호" style="flex:1 1 160px"><button>들어가기</button></form><p class="res bad" id="h-err"></p></div>
+  <div id="h-main" hidden>
+    <div class="row" style="justify-content:space-between;margin:0 0 14px"><h1 style="margin:0">진행자 모아보기</h1>
+      <div class="row" style="margin:0"><span class="mute" id="h-time"></span><button class="ghost" id="h-big">크게 보기</button><button class="ghost" id="h-csv">CSV 저장</button><button class="ghost" id="h-copy">표로 복사</button></div></div>
+    <div class="grid3" id="h-stats" style="margin-bottom:18px"></div>
+    <div id="h-body"></div>
+    <textarea id="h-copybox" hidden readonly style="min-height:160px;margin-top:10px"></textarea>
+  </div>
+</section>
+</main>
+<footer style="text-align:center;padding:0 16px 40px"><a href="#host" class="mute" style="font-size:13px">진행자 화면</a></footer>
+<div class="toast" id="toast" role="status"></div>
+<script src="../site-config.js"></script>
+
+<script>
+{
+const $=s=>document.querySelector(s);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const LS={get(k,d){try{const v=localStorage.getItem(k);return v?JSON.parse(v):d}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
+/* ▼ 공유 모드 설정: 구글 시트에 연결한 Apps Script 웹 앱 주소(…/exec)를 따옴표 안에 붙여 넣으세요.
+     비워 두면 미리보기 모드(이 브라우저에만 저장)로 동작합니다. Apps Script 안에서 열 때는 자동으로 연결됩니다. */
+const API_URL='';
+const HOST_PW_HASH='eaf2067e34d6876930d2b304db688ab6b9d5064b7e682f7831297d39fbe01c92'; // 진행자 비밀번호 1207의 SHA-256
+const GAS=typeof google!=='undefined'&&!!(google.script&&google.script.run);
+const REMOTE=!GAS&&/^https:\/\/script\.google(usercontent)?\.com\//.test(API_URL);
+const LIVE=GAS||REMOTE;
+const toast=m=>{const t=$('#toast');t.textContent=m;t.classList.add('show');clearTimeout(toast.h);toast.h=setTimeout(()=>t.classList.remove('show'),2600)};
+
+/* ---------- 연수 자료 ---------- */
+const PTYPES=['서·논술형','수학적 모델링·탐구 보고서','발표·토론','독서 기반 글쓰기','포트폴리오','프로젝트','실험·실습','기타'];
+const DIAG=['평가 영역(요소)이 성취기준·핵심 아이디어와 연결되어 있다','수행평가 영역명만으로 학생이 해야 할 수행을 알 수 있다','수행지시어가 요구하는 수행을 명확히 안내한다','채점기준이 관찰 가능한 행동으로 기술되어 있다','수업과 평가가 통합되어 과정을 중시한다'];
+const DLV=['명확','개선 필요','수정 필요'];const DCOL=['var(--ok)','var(--yel)','var(--bad)'];
+const LV=['① 지식·이해 (구하다, 표현하다)','② 적용·분석 (해결하다, 연결하다)','③ 고차원적 사고·평가 (판단하다, 설명하다, 증명하다)'];
+const QUIZ=[['두 점 A(−2, 1), B(4, 5)를 지름의 양 끝점으로 하는 원의 방정식을 구하시오.',0],
+['지진 관측소 A(0, 0), B(6, 0), C(0, 8)에서 진앙까지의 거리가 모두 같다. 원의 방정식을 이용하여 진앙의 좌표를 구하는 문제를 해결하시오.',1],
+['점 P(5, −4)가 원 (x−6)²+(y+3)²=9의 내부에 있는지 판단하고, 그 근거를 설명하시오.',2],
+['x>0일 때, x+1/x ≥ 2임을 산술·기하평균의 관계를 이용하여 증명하시오.',2]];
+const RW=[['수학적 내용 이해(30): 인수분해를 잘 이해함','인수분해 공식을 2가지 이상 정확히 적용함'],['사례의 창의성(30): 창의적 사례를 선정함','실생활 맥락과 수학 개념 연계를 2가지 이상 서술함'],['발표 자료 완성도(20): 발표 자료가 잘 만들어짐','수학적 문장으로 근거를 들어 설명함'],['발표 태도(20): 발표를 성실하게 함','']];
+const MCT=['과제가 목표 성취기준/학습 결과를 다루고 있다','단순한 기억 재현이나 공식적 반응이 아닌, 이해와 전이를 요구한다','단순한 정답 이상의 것, 즉 심층적 사고와 학습 습관을 요구한다','실제적 맥락 안에 설정되어 있다','이해와 수행의 뚜렷한 특성을 평가하는 기준(루브릭)이 포함되어 있다','학생을 위한 과제 안내가 명확하다','적절한 선택/다양성(결과물 또는 수행 방식의 선택)을 통해 이해, 숙달도를 보여 줄 수 있다','기술(Technology)을 적절히 활용한다'];
+const DTYPES=['생각의 깊이 키우기','학습자 주도성 키우기','실제적 맥락 확장하기','자료의 양과 질 확장하기','사회적 실천 방법 확장하기','단계적으로 채점기준표 평가 요소 이동하기'];
+const DT=[['성취기준의 동사 또는 수행지시어를 중심으로 사고의 수준을 점진적으로 높이는 방식',[['기초','핵심 개념을 정확히 이해하고 요약하거나 설명하기'],['적용','배운 내용을 바탕으로 분석하거나 구체적 사례에 적용하기'],['종합','다양한 관점을 비교, 평가하여 자신만의 관점을 형성하거나 대안을 제시하기']]],
+['교사의 도움(비계)을 단계적으로 제거하여 학생의 주도성을 점진적으로 키워나가는 방식',[['구조화된 탐구','교사가 주제, 자료, 방법을 모두 제공한 상태에서 탐구 수행하기'],['안내된 탐구','교사가 주제는 제공하지만, 구체적 자료 수집과 방법은 학생이 선택하기'],['자유 탐구','학생이 자신의 진로나 관심사와 연계하여 직접 주제를 설정하고 탐구 과정을 주도하기']]],
+['과제에서 다루는 소재나 문제 상황의 범위를 점진적으로 넓혀나가는 방식',[['개인적 맥락','나의 경험, 내 주변의 일상적인 문제를 소재로 탐구하기'],['사회적 맥락','지역 공동체나 우리 사회의 구체적인 현안 및 갈등 상황과 연결하여 탐구하기'],['보편적 맥락','국제적 맥락, 인류 공통의 문제 또는 추상적이고 본질적인 가치를 탐구하기']]],
+['과제 수행을 위해 다루어야 하는 자료나 데이터의 양과 질적 수준을 높이는 방식',[['단일 자료','교사가 제공하거나 학생이 선정한 텍스트 한 가지를 사용하거나 간단한 데이터를 수집하여 분석하기'],['다중 자료','동일 주제를 다룬 서로 다른 관점의 텍스트나 자료들을 비교하거나 많은 양의 데이터를 분석하기'],['복합 자료','텍스트, 미디어 등 다양한 양식이 결합된 복합적인 자료를 활용하거나 복잡한 실생활 데이터를 분석하기']]],
+['수행 결과물의 형식과 그것이 도달하는 대상을 구체화하고 확장하여 실천적 동기를 부여하는 방식',[['학교 공유','수행 결과물을 교사나 학급 친구, 교내 학생들에게 공유하기'],['외부 제안','특정 기관이나 전문가를 대상으로 제안하거나 설득하는 수행 결과물 만들어 전달하기'],['공적 실천','불특정 다수에게 영향력을 미치는 수행 결과물을 구성하여 출판이나 캠페인 실천하기']]],
+['학년별로 교과의 일반적 채점기준표의 평가요소의 강조 지점을 바꾸면서 전체 역량을 기르는 방식',[['정확성','지식의 개념적 이해와 형식적인 논리 구조를 중점으로 평가하기'],['타당성','주장에 대한 근거의 객관성과 비판적 분석을 중점으로 평가하기'],['독창성','기존의 틀을 넘어 본인만의 고유한 시각과 성찰을 중점으로 평가하기']]]];
+const TQ=DT.map((d,i)=>[d[1].map(x=>x[0]).join(' → '),i]);
+const CXL=['난이도','인지적 복잡성'];
+const CX=[['계수를 한 자리 수에서 세 자리 수로 바꾼다',0],['문제 지문(제시문)의 길이를 두 배로 늘린다',0],['문제에 지켜야 할 조건을 두 개 더 추가한다',0],['‘구하시오’를 ‘판단 기준을 스스로 정하고 계산 결과를 근거로 들어 설명하시오’로 바꾼다',1],['같은 문제를 두 가지 방법으로 풀고, 두 방법의 공통점과 차이점을 비교하게 한다',1]];
+const VT=[['나타내다','정보를 찾아 답을 작성한다.'],['계산하다','수치상의 답을 구하고, 풀이 과정에서 관련 단계를 보여준다.'],['표현하다','수학 용어, 기호, 표, 그래프 등을 사용하여 나타낸다. 관련 개념 또는 주장을 정확하고 체계적으로 표현한다.'],['그리다','함수의 그래프의 형태를 대략적으로 나타내고, 관련 특징을 포함해야 한다.'],['구하다','문제에서 요구하는 답을 제시하고, 풀이 과정에서 관련 단계를 보여준다.'],['해결하다','주어진 문제상황을 파악하고, 적절한 수학적 전략을 적용하여 논리적 풀이과정을 통해 답과 결론을 도출한다.'],['~의 결과를 활용하다','앞서 구한 답이나 풀이 과정을 이용하여 필요한 결과를 구한다.'],['탐구하다','체계적인 발견 과정을 통해 탐구한다.'],['판단하다','타당한 이유 또는 증거를 바탕으로 자신의 주장 또는 결론을 제시한다.'],['예상하다','예상한 결과를 제시한다.'],['연결하다','주어진 상황이나 실제 상황에 대응하여 지식과 이해를 활용한다. 주어진 문제나 쟁점과 관련하여 아이디어, 방정식, 원리, 이론 또는 법칙을 사용한다.'],['해석하다','지식과 이해를 활용하여 주어진 정보에서 흐름을 파악하고 결론을 도출한다.'],['~임을 보이다','문제에서 제시된 결론이 도출되는 과정을 보여준다.'],['설명하다','이유나 원인 등에 대해 근거를 들어 자세히 기술한다.'],['증명하다','논리적인 추론 과정을 통해 주어진 명제나 결론이 타당함을 입증한다.']];
+const VQ=[
+['이차함수 y = x² − 4x + 3의 그래프를 꼭짓점과 x절편이 드러나도록 ____.',0,'그래프의 형태를 대략적으로 나타내고 관련 특징을 포함 → 그리다',['그리시오','나타내시오','표현하시오','예상하시오']],
+['동문회가 기념품 100개를 구매하더라도 총 예상 수입이 350,000원 이상이 되는 판매 가격은 존재하지 않음을 ____.',0,'제시된 결론이 도출되는 과정을 보여줌 → 보이다 (2026 대구형 서·논술형 2(4))',['보이시오','예상하시오','나타내시오','탐구하시오']],
+['상자 C가 상자 A, B와 밑면의 모양과 크기가 동일한 직육면체로 설계될 수 있는지 인수분해를 이용하여 ____.',0,'이유를 근거를 들어 자세히 기술 → 설명하다 (2026 대구형 서·논술형 1(6))',['설명하시오','계산하시오','나타내시오','그리시오']],
+['상자 A의 겉넓이를 나타내는 다항식을 구하고, 이를 전개하여 내림차순으로 ____.',0,'수학 기호로 정확하고 체계적으로 나타냄 → 표현하다 (2026 대구형 서·논술형 1(3))',['표현하시오','증명하시오','판단하시오','예상하시오']],
+['점 P(5, −4)가 원 (x − 6)² + (y + 3)² = 9의 내부에 있는지 ____, 그 근거를 설명하시오.',0,'타당한 근거를 바탕으로 결론 제시 → 판단하다',['판단하고','예상하고','나타내고','탐구하고']],
+['우리 지역 최근 10년 평균 기온 그래프에서 변화의 흐름을 파악하고, 그 의미를 ____.',0,'주어진 정보의 흐름을 파악하고 결론 도출 → 해석하다',['해석하시오','계산하시오','그리시오','증명하시오']],
+['학교 주변 상점 위치에 관한 거리 규정을 점과 직선 사이의 거리 공식과 ____.',0,'실제 상황에 대응하여 공식·원리를 사용 → 연결하다',['연결하시오','증명하시오','예상하시오','나타내시오']],
+['(1)____ 상자 A의 밑면의 가로와 세로의 길이를 각각 구하시오.',0,'앞서 구한 답을 이용하여 필요한 결과를 구함 → ~의 결과를 활용하다',['의 결과를 활용하여','을 탐구하여','을 해석하여','을 연결하여']],
+['정n각형에서 n이 커질 때 대각선의 개수가 어떻게 변하는지 여러 경우를 조사하여 규칙을 ____.',0,'체계적인 발견 과정 → 탐구하다',['탐구하시오','나타내시오','계산하시오','보이시오']],
+['판매량이 두 배가 된다면 최대 수입이 어떻게 달라질지 먼저 ____, 계산으로 확인하시오.',0,'예상한 결과를 제시 → 예상하다',['예상하고','증명하고','그리고','나타내고']],
+['다음 표에서 판매량이 가장 많은 요일과 그 판매량을 찾아 ____.',0,'정보를 찾아 답을 작성 → 나타내다',['나타내시오','증명하시오','해석하시오','탐구하시오']],
+['log₂8 + log₃27의 값을 ____.',0,'수치상의 답, 풀이 단계 → 계산하다',['계산하시오','증명하시오','연결하시오','탐구하시오']],
+['다항식 x³ + 6x² + 11x + 6을 x + 1로 나눈 몫을 조립제법을 이용하여 ____.',0,'답이 식이고 풀이 단계를 보여줌 → 구하다 (계산하다는 수치상의 답)',['구하시오','계산하시오','예상하시오','해석하시오']],
+['세 마을에서 같은 거리에 있는 물류 창고 위치를 정하는 문제 상황을 파악하고, 적절한 전략을 세워 ____.',0,'상황 파악 → 전략 적용 → 논리적 풀이로 결론 → 해결하다',['해결하시오','나타내시오','그리시오','계산하시오']],
+['명제 “√2는 무리수이다”가 참임을 ____.',0,'논리적 추론으로 명제가 타당함을 입증 → 증명하다 (‘보이다’와 가깝지만 명제의 타당성 입증은 증명하다)',['증명하시오','설명하시오','판단하시오','예상하시오']]];
+const SEO1=[
+['(1) 조립제법을 이용하여 상자 A의 밑넓이를 구하시오. [6점]',null,'수행지시어: 구하시오',null,'부피 = (밑넓이) × (높이)이므로 밑넓이 S_A(x)는 V_A(x)를 x + 1로 나눈 몫이다.\n조립제법: 계수 1, 6, 11, 6을 −1로 나누면 몫의 계수 1, 5, 6, 나머지 0\n따라서 상자 A의 밑넓이 S_A(x) = x² + 5x + 6',1],
+['(2) 상자 A의 밑면은 가로의 길이가 세로의 길이보다 더 긴 직사각형이다. 밑면의 가로의 길이와 세로의 길이를 각각 구하시오. [6점]',null,'수행지시어: 구하시오 · ~의 결과를 활용(1)',null,'S_A(x) = x² + 5x + 6 = (x + 2)(x + 3)\n가로가 세로보다 길므로 가로 x + 3 (cm), 세로 x + 2 (cm)',1],
+['(3) 상자 A의 겉넓이를 나타내는 다항식을 구하고, 이를 전개하여 내림차순으로 표현하시오. [6점]',null,'수행지시어: 구하시오 · 표현하시오',null,'가로, 세로, 높이: x + 3, x + 2, x + 1\n겉넓이 = 2{(x + 1)(x + 2) + (x + 2)(x + 3) + (x + 3)(x + 1)}\n= 2(3x² + 12x + 11) = 6x² + 24x + 22',1],
+['(4) 인수정리를 이용하여 다항식 V_B(x)의 상수 p, q의 값을 각각 구하시오. [13점]',null,'수행지시어: 구하시오 (인수정리 활용)',null,'상자 B의 밑면이 상자 A와 같으므로 V_B(x)는 (x + 2)(x + 3)을 인수로 가진다. 인수정리에 의해 V_B(−2) = 0, V_B(−3) = 0\nV_B(−2) = −8 + 4p − 2q + 18 = 0 → 2p − q = −5\nV_B(−3) = −27 + 9p − 3q + 18 = 0 → 3p − q = 3\n따라서 p = 8, q = 21',1],
+['(5) 상자 B의 높이를 구하시오. [9점]',null,'수행지시어: 구하시오',null,'V_B(x) = x³ + 8x² + 21x + 18 = (x² + 5x + 6)(x + 3)\n따라서 상자 B의 높이는 x + 3 (cm)',1],
+['(6) 상자 C의 부피 V_C(x) = V_B(x) − V_A(x)라 할 때, 상자 C가 상자 A, B와 밑면의 모양과 크기가 동일한 직육면체로 설계될 수 있는지 인수분해를 이용하여 설명하시오. [10점]',null,'수행지시어: 설명하시오',null,'V_C(x) = (x³ + 8x² + 21x + 18) − (x³ + 6x² + 11x + 6) = 2x² + 10x + 12 = 2(x + 2)(x + 3)\n상자 A, B의 밑넓이가 (x + 2)(x + 3)이므로, 상자 C는 밑면이 완전히 같고 높이가 2 cm인 직육면체로 설계될 수 있다.',1]];
+const SEO2=[
+['(1) 총 예상 수입 R(x) = ax² + bx + c일 때, 상수 a, b, c의 값을 구하시오. [6점]',null,'수행지시어: 구하시오',null,'R(x) = 100x·Q(x) = 100x(−20x + 400) = −2000x² + 40000x\n따라서 a = −2000, b = 40000, c = 0',1],
+['(2) 판매 가격을 500원 이상 1800원 이하(5 ≤ x ≤ 18)로 정할 때, 총 예상 수입 R(x)의 최솟값과 최댓값을 각각 구하시오. [9점]',null,'수행지시어: 구하시오',null,'R(x) = −2000(x − 10)² + 200000\n최댓값: x = 10(판매 가격 1,000원)일 때 200,000원\n최솟값: 양 끝값 비교. R(5) = 150,000, R(18) = 72,000\n따라서 x = 18(판매 가격 1,800원)일 때 최솟값 72,000원',1],
+['(3) 총 예상 수입 R(x)가 192,000원 이상이 되는 판매 가격의 범위를 구하시오. [9점]',null,'수행지시어: 구하시오',null,'−2000x² + 40000x ≥ 192000 → x² − 20x + 96 ≤ 0 → (x − 8)(x − 12) ≤ 0\n8 ≤ x ≤ 12이므로 판매 가격이 800원 이상 1,200원 이하일 때',1],
+['(4) 동문회가 기념품 100개를 구매하더라도 총 예상 수입이 350,000원 이상이 되도록 하는 판매 가격은 존재하지 않음을 보이시오. [13점]',null,'수행지시어: ~임을 보이시오',null,'k = 100이면 E(x) = 100x(−20x + 500) = −2000(x − 25/2)² + 312500\n판매 가격 1,250원일 때 최대 총수입은 312,500원으로 350,000원보다 작다.\n따라서 350,000원 이상이 되는 판매 가격은 존재하지 않는다.',1],
+['(5) 이차함수 y = E(x)의 그래프와 직선 y = 392000의 위치 관계를 이용하여, 총 예상 수입이 392,000원 이상이 되는 판매 가격이 존재하도록 하는 동문회의 구매 수량 k의 최솟값과 이때의 판매 가격을 구하시오. [13점]',null,'수행지시어: 구하시오 (그래프의 위치 관계와 연결)',null,'E(x) = −2000x² + 100(400 + k)x\n그래프와 직선 y = 392000이 만나야 하므로 −2000x² + 100(400 + k)x − 392000 = 0이 실근을 가져야 한다.\n판별식 D ≥ 0 → (400 + k)² − 560² ≥ 0, 400 + k > 0이므로 k ≥ 160\n따라서 k의 최솟값은 160이고, 이때 접점은 x = 14, 판매 가격은 1,400원',1]];
+const BRIDGE=[['이 명제는 참인가?','어떤 근거가 있어야 이 명제를 참이라고 인정할 수 있는가?'],['이 함수의 그래프는 어떤 모양인가?','그래프에서 보이는 것을 어느 정도까지 신뢰할 수 있는가?'],['어느 모델의 오차가 더 작은가?','오차가 작은 모델을 더 좋은 모델이라고 판단해도 되는가?'],['상관계수는 얼마인가?','수학적 관계가 현실에 대한 설명을 어디까지 뒷받침하는가?'],['최적해는 무엇인가?','무엇을 최적화할지 정하는 데 누구의 가치 판단이 개입하는가?']];
+const A4=['수학적 지식 이해','문제해결','추론','의사소통'];
+const AREA4=[['적절한 함수 개념을 고르고 정확히 계산한다',0],['변수와 조건을 설정하고 해결 전략을 세운다',1],['모델을 선택한 근거를 밝히고 결과를 검증한다',2],['식·표·그래프를 서로 연결하여 설명한다',3]];
+const INDL=['고01표현-05 명확한 증거와 자료를 바탕으로 말이나 글로 설명한다','고01표현-06 교과에서 사용하는 핵심 용어와 기호를 맥락에 맞게 사용한다','고03비판-02 다양한 관점에서 아이디어를 비교 및 분석하고 타당성을 판단한다','고03창의-07 확산적 사고와 수렴적 사고를 사용하여 해결책을 도출한다'];
+const IND=[['의사소통 3) 수학적 표현을 사용하여 자신의 사고와 전략, 수학적 아이디어를 설명한다',0],['문제해결 4) 실생활 및 수학적 문제 상황에 맞도록 해결 방법을 서술한다',0],['의사소통 1) 수학 용어, 기호, 식, 그래프, 표 등을 정확하게 사용한다',1],['(수업 중 관찰) 기준을 세워 질문을 분류한다',2],['(수업 중 관찰) 질문을 넓게 펼친 뒤 기준으로 좁혀 하나를 고른다',3]];
+const TEN=[['설계','① 핵심 아이디어','수학적 모델은 현실을 단순화한다'],['설계','② 평가 과제 설계','가게 D가 어느 구역인지 판단하고, 그 근거를 식으로 설명하시오. (학교 출입문 50m, 학교 경계 200m 이내 구역 구분 / 수행지시어: 판단하다 · 설명하다)'],['설계','③ 필요한 기능 선택','질문을 넓히고 기준으로 좁히기(사고) · 조건을 식·기호로 나타내기(의사소통) · 모델을 현실과 비교해 한계 따지기(사고) · 판단의 근거를 식으로 설명하기(의사소통)'],['설계','④ 핵심 기능 선정','평가에서 확인: 논리적 표현과 전략 · 비판적 사고 / 수업에서 함께 관찰: 창의적 사고(질문 확산·수렴)'],['설계','⑤ 연결되는 평가 기준','문제해결 4) 해결 방법 서술 · 의사소통 3) 사고와 전략 설명 · 의사소통 1) 용어·기호·식 정확 사용'],['설계','⑥ 연결되는 지표','표현-05 · 표현-06 · 비판-02 · 창의-07'],['수업','⑦ 학습 전략','QFT(질문형성기법)'],['수업','⑧ 명시적 지도','설명 · 시범 · 연습'],['수업','⑨ 단원 수업에서의 적용','앞 차시(개념 학습) → 본 수업(QFT로 질문 → 식으로 표현 → 모델 검토) → 뒤 차시(수행과제: 가게 D 판단·설명)'],['평가·기록','⑩ 평가 과제로의 연결','수행지시어(문항의 언어) → 루브릭의 행(채점의 언어) → 실천 지표(배움 과정의 언어)']];
+const QSELF=['고03창의-07 확산적 사고와 수렴적 사고를 사용하여 해결책을 도출했다','고03비판-02 다양한 관점에서 아이디어를 비교 및 분석하고 타당성을 판단했다'];
+const BLOOM=['기억하기','이해하기','적용하기','분석하기','평가하기','창안하기'];
+const DOK=['DOK1 회상과 재생','DOK2 기능과 개념','DOK3 전략적 사고·추론','DOK4 확장적 사고'];
+const HQ=['〔문제 1〕 행렬의 곱 PQ를 계산하고, 그 결과가 각 지점의 어떤 값을 의미하는지 행과 열을 짚어 설명하시오.','〔문제 2〕 PQ의 결과를 이용하여 두 지점의 이익과 이익률을 각각 구하시오. 그리고 회사가 ‘우수 지점’ 한 곳을 선정하려 할 때 어느 지점을 선정해야 하는지, 판단 기준을 스스로 정하고 계산 결과를 근거로 들어 설명하시오.','〔문제 3〕 이 문제를 행렬의 곱으로 계산하는 방법과 각 지점·메뉴마다 개별적으로 계산하는 방법을 비교하시오. 두 방법의 공통점과 차이점을 밝히고, 지점 수와 메뉴 수가 크게 늘어날 때 행렬 표현·연산이 갖는 이점을 설명하시오.'];
+const SEM=['1학년 1학기','1학년 2학기','2학년 1학기','2학년 2학기','3학년 1학기','3학년 2학기'];
+const EX=[['공통수학1','다항식과 행렬을 활용한 학교 생활 데이터 분석하기','교내 매점 판매량이나 급식 잔반 데이터 등 학교 생활 데이터를 행렬로 표현하고 다항식의 연산을 통해 데이터 분석 보고서 작성'],
+['공통수학2','함수와 그래프를 이용한 수학적 모델링하기','학급 또는 학교 내 다양한 데이터들 사이의 관계를 함수로 모델링하고 그래프로 시각화하여 문제 해결 보고서 작성'],
+['수학Ⅰ','삼각함수와 로그를 활용한 지역 환경 변화 분석하기','우리 지역의 기온 변화나 인구 감소 추이를 분석하고 지역 사회의 변화를 수학적으로 예측하는 안내문 보고서 작성'],
+['수학Ⅱ','미분과 적분을 이용한 국가 경제 지표의 변화율 탐구하기','국가 통계 포털 데이터를 활용하여 GDP 성장률이나 탄소 배출 누적량 등을 계산하고 정부 정책의 정당성을 비판하는 보고서 작성'],
+['확률과 통계','통계적 추정 기반 글로벌 이슈 분석 리포트 작성하기','학생의 진로 분야와 관련된 글로벌 이슈를 선택하여 통계적 유의성을 입증하는 통계 보고서 작성하기'],
+['수학과제 탐구','진로 연계 수학 모델링 보고서 작성하기','진로 분야에서 해결하고 싶은 자유 주제를 수학적 모델로 설계하고 탐구 과정을 독립된 보고서 형태로 완성하기']];
+const COMP=['수학적 지식 이해','문제해결','의사소통','추론'];
+const LVN=['매우 높음','높음','보통','낮음'];
+const VERBS=['계산하시오','구하시오','그리시오','표현하시오','해결하시오','비교하시오','판단하시오','설명하시오','증명하시오'];
+const GR=[['g','Goal 평가 목표','활동이 아니라 이해한 모습으로. 예: 식과 그래프가 같은 물줄기의 다른 표현임을 이해하고, 꼭짓점과 절편을 최고 높이와 낙하 지점으로 해석해 안전 여부를 판단한다'],['r','Role 학생의 역할','예: 당신은 지역 환경 연구원이다'],['a','Audience 청중','결과물을 보게 될 대상은?'],['s','Situation 상황','도전적이고 실제적인 맥락은?'],['p','Product 결과물','최종 산출물의 형태는?'],['st','Standards 평가 준거','성공적인 결과물의 기준은?']];
+const AI=['자료 조사 단계에서 기초 자료 수집에 인공지능 활용 가능','내용 생성을 위한 브레인스토밍에 인공지능 활용 가능','인공지능이 작성한 보고서를 그대로 또는 일부 수정하여 본인의 결과물로 제출하는 행위 금지','모둠 토의 시간에 인공지능을 활용하여 의견을 대체하는 행위 금지','최종 제출물에 인공지능 활용 부분과 자신의 사고 부분을 구분하여 명시'];
+
+/* ---------- 데이터 계층 ---------- */
+let pid=LS.get('pa_pid','');if(!pid){pid='p'+Math.random().toString(36).slice(2,10)+Date.now().toString(36);LS.set('pa_pid',pid)}
+let prof=LS.get('pa_prof',null);
+let rows=[];
+const demo={listAll(){return JSON.stringify(LS.get('pa_demo',[]))},save(rec){const a=LS.get('pa_demo',[]);const r={...rec,t:Date.now()};const i=a.findIndex(x=>x.type===rec.type&&x.key===rec.key);if(i>=0)a[i]=r;else a.push(r);LS.set('pa_demo',a);return this.listAll()}};
+const remote=async(fn,a)=>{const r=fn==='listAll'?await fetch(API_URL+'?api=list',{cache:'no-store'}):await fetch(API_URL,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({fn,rec:a[0]})});const t=await r.text();let j;try{j=JSON.parse(t)}catch(e){throw new Error('서버 응답을 읽지 못했어요')}if(j&&j.error)throw new Error(j.error);return t};
+const api=(fn,...a)=>new Promise((ok,no)=>{if(GAS)google.script.run.withSuccessHandler(ok).withFailureHandler(no)[fn](...a);else if(REMOTE)remote(fn,a).then(ok,no);else{try{ok(demo[fn](...a))}catch(e){no(e)}}});
+const take=j=>{try{rows=JSON.parse(j)||[]}catch(e){rows=[]}renderAll()};
+const of=t=>rows.filter(r=>r.type===t);
+const mine=t=>rows.find(r=>r.type===t&&r.key===pid);
+let busy=false;
+async function refresh(){if(busy)return;busy=true;try{take(await api('listAll'))}catch(e){toast('불러오지 못했어요. 잠시 후 다시 시도해 주세요.')}busy=false}
+async function save(type,data,key){
+  if(!prof){toast('먼저 참여하기에서 이름과 학교를 입력해 주세요.');location.hash='account';return false}
+  try{take(await api('save',{type,key:key||pid,pid,name:prof.name,school:prof.school,subject:prof.subject,data}));toast('저장했어요.');return true}
+  catch(e){toast('저장하지 못했어요: '+(e&&e.message||'네트워크 오류'));return false}
+}
+const who=r=>esc(r.name||'익명')+' <span class="mute">('+esc(r.school||'')+')</span>';
+const bars=(labels,counts,total)=>labels.map((l,i)=>{const p=total?Math.round(counts[i]/total*100):0;return `<div class="bar"><span>${esc(l)}</span><div class="tr"><div class="fl" style="width:${p}%"></div></div><span class="n">${counts[i]}명</span></div>`}).join('');
+const checks=(id,list,name,type='checkbox')=>{$(id).innerHTML=list.map((l,i)=>`<label class="opt"><input type="${type}" name="${name}" value="${i}"> <span>${esc(l)}</span></label>`).join('')};
+const picked=name=>[...document.querySelectorAll(`input[name="${name}"]:checked`)].map(x=>+x.value);
+const setPicked=(name,arr)=>document.querySelectorAll(`input[name="${name}"]`).forEach(x=>x.checked=(arr||[]).includes(+x.value));
+
+/* ---------- 라우팅 ---------- */
+const VIEWS=['account','intro','s1','s2','hess','dlm','deep','s3','gallery','host'];
+function route(){let h=location.hash.slice(1);if(!VIEWS.includes(h))h=prof?'intro':'account';
+  VIEWS.forEach(v=>$('#v-'+v).classList.toggle('on',v===h));
+  document.querySelectorAll('#nav a').forEach(a=>{const on=a.getAttribute('href')==='#'+h;a.classList.toggle('on',on);if(on)a.scrollIntoView({block:'nearest',inline:'nearest'})});
+  window.scrollTo(0,0)}
+addEventListener('hashchange',route);
+
+/* ---------- 참여하기 ---------- */
+function showMe(){$('#me').innerHTML=prof?`<b>${esc(prof.name)}</b> ${esc(prof.school)}`:'로그인 전';
+  if(prof){$('#p-name').value=prof.name;$('#p-school').value=prof.school;$('#p-subject').value=prof.subject;$('#p-btn').textContent='정보 수정';$('#p-msg').textContent='참여 중입니다. 위 탭에서 활동을 시작하세요.'}}
+$('#f-profile').addEventListener('submit',async e=>{e.preventDefault();
+  const p={name:$('#p-name').value.trim(),school:$('#p-school').value.trim(),subject:$('#p-subject').value};
+  if(!p.name||!p.school)return;prof=p;LS.set('pa_prof',p);showMe();
+  if(await save('profile',{}))location.hash='intro'});
+
+/* ---------- 1차시 ---------- */
+checks('#ptype-opts',PTYPES,'ptype');
+$('#ptype-save').onclick=()=>{const v=picked('ptype');if(!v.length)return toast('하나 이상 골라 주세요.');save('ptype',{v})};
+$('#parea-save').onclick=async()=>{const t=$('#parea-in').value.trim();if(!t)return;if(await save('parea',{t}))$('#parea-in').value=''};
+$('#diag').innerHTML=DIAG.map((d,i)=>`<div class="q"><div style="font-weight:500">${i+1}. ${esc(d)}</div><div class="grid2" style="gap:10px;margin-top:6px"><div class="opts">${DLV.map((l,j)=>`<label class="opt"><input type="radio" name="dg${i}" value="${j}"> ${l}</label>`).join('')}</div><div><div class="stk" id="dgs${i}"></div><div class="mute" id="dgt${i}"></div></div></div></div>`).join('');
+$('#diag-save').onclick=()=>{const v=DIAG.map((_,i)=>{const x=document.querySelector(`input[name=dg${i}]:checked`);return x?+x.value:-1});if(v.includes(-1))return toast('모든 항목을 진단해 주세요.');save('diag',{v})};
+
+/* ---------- 2차시 ---------- */
+$('#rw-item').innerHTML=RW.map((r,i)=>`<option value="${i}">${esc(r[0])}</option>`).join('');
+$('#rw-hint').onclick=()=>{const r=RW[+$('#rw-item').value];const b=$('#rw-hint-box');b.hidden=false;b.textContent=r[1]?'연수 자료 예시: '+r[1]:'이 기준은 연수 자료에 예시가 없어요. 동료 선생님들의 답을 참고해 보세요.'};
+$('#rw-item').onchange=()=>{$('#rw-hint-box').hidden=true;renderRw()};
+$('#rw-save').onclick=async()=>{const i=+$('#rw-item').value,t=$('#rw-in').value.trim();if(!t)return;if(await save('rewrite',{i,t},pid+'>'+i))$('#rw-in').value=''};
+checks('#mct',MCT,'mct');
+$('#mct-save').onclick=()=>save('mct',{v:picked('mct')});
+document.addEventListener('click',e=>{const b=e.target.closest('button[data-poll]');if(!b)return;const t=b.dataset.poll,m=mine(t);const a={...(m&&m.data.a||{})};a[b.dataset.q]=+b.dataset.l;save(t,{a})});
+
+/* ---------- 심화 ---------- */
+checks('#dtype-opts',DTYPES,'dtype');
+$('#dtype-opts').addEventListener('change',e=>{if(picked('dtype').length>2){e.target.checked=false;toast('2개까지 고를 수 있어요.')}});
+$('#dtype-save').onclick=()=>{const v=picked('dtype');if(!v.length)return toast('하나 이상 골라 주세요.');save('dtype',{v})};
+let shuffled=EX.map((_,i)=>i).sort(()=>Math.random()-.5),placed=[];
+function renderOrder(checked){
+  $('#ord-slots').innerHTML=SEM.map((s,i)=>{const k=placed[i];const cls=k==null?'':checked?(k===i?'full right':'full wrong'):'full';return `<div class="slot ${cls}"><b style="font-family:var(--hf);font-weight:800;color:var(--blue)">${s}</b><span>${k==null?'<span class="mute">비어 있음</span>':esc(EX[k][1])+(checked?` <span class="mute">(${esc(EX[k][0])})</span>`:'')}</span></div>`}).join('');
+  $('#ord-pool').innerHTML=shuffled.filter(k=>!placed.includes(k)).map(k=>`<button data-k="${k}">${esc(EX[k][1])}</button>`).join('');
+  $('#ord-check').disabled=placed.length<6}
+$('#ord-pool').addEventListener('click',e=>{const b=e.target.closest('button[data-k]');if(!b)return;placed.push(+b.dataset.k);$('#ord-msg').textContent='';renderOrder(false)});
+$('#ord-reset').onclick=()=>{placed=[];shuffled.sort(()=>Math.random()-.5);$('#ord-msg').textContent='';renderOrder(false)};
+$('#ord-check').onclick=()=>{const n=placed.filter((k,i)=>k===i).length;renderOrder(true);$('#ord-msg').innerHTML=`<span class="${n===6?'ok':'bad'}">6개 중 ${n}개 정답</span>`;$('#ex-table').hidden=false;const m=mine('order');if(!m||m.data.n<n||n===6)save('order',{n})};
+$('#ex-body').innerHTML=EX.map((r,i)=>`<tr><td style="white-space:nowrap">${SEM[i]}</td><td style="white-space:nowrap">${esc(r[0])}</td><td>${esc(r[1])}</td><td>${esc(r[2])}</td></tr>`).join('');
+$('#plan').innerHTML=SEM.map((s,i)=>`<div class="prow"><span class="h">${s}</span><input type="text" id="pl-s${i}" maxlength="30" placeholder="과목"><input type="text" id="pl-a${i}" maxlength="80" placeholder="수행평가 영역명"></div>`+(i<5?`<div class="link">↓ <select id="pl-l${i}" aria-label="${s}에서 다음 학기로의 연계 유형"><option value="">연계 유형 선택</option>${DTYPES.map((d,j)=>`<option value="${j}">${esc(d)}</option>`).join('')}</select></div>`:'')).join('');
+const planVal=()=>({title:$('#pl-title').value.trim(),note:$('#pl-note').value.trim(),s:SEM.map((_,i)=>[$('#pl-s'+i).value.trim(),$('#pl-a'+i).value.trim()]),l:[0,1,2,3,4].map(i=>$('#pl-l'+i).value)});
+const planSet=d=>{if(!d)return;$('#pl-title').value=d.title||'';$('#pl-note').value=d.note||'';(d.s||[]).forEach((x,i)=>{$('#pl-s'+i).value=x[0]||'';$('#pl-a'+i).value=x[1]||''});(d.l||[]).forEach((x,i)=>{$('#pl-l'+i).value=x})};
+$('#v-deep').addEventListener('input',()=>LS.set('pa_plan',planVal()));
+$('#pl-ex').onclick=()=>{planSet({title:'데이터로 세상을 읽는 3년',note:'탐구 주도성(교사 제공 → 주제만 제시 → 자유 탐구), 맥락(학교 → 지역·국가 → 세계), 평가요소(정확성 → 타당성 → 성찰)가 함께 자라도록',s:EX.map(r=>[r[0],r[1]]),l:['','2','','1','']});LS.set('pa_plan',planVal());toast('예시를 채웠어요. 우리 학교에 맞게 고쳐 보세요.')};
+$('#pl-save').onclick=()=>{const d=planVal();if(!d.title||d.s.filter(x=>x[1]).length<2)return toast('로드맵 이름과 영역명을 2개 이상 적어 주세요.');save('plan3',d)};
+
+$('#dt-cards').innerHTML=DT.map((d,i)=>`<details class="note" style="background:var(--panel);border-color:var(--line)"><summary style="cursor:pointer"><b style="color:var(--bad)">[유형${i+1}]</b> <b>${esc(DTYPES[i])}</b></summary><p style="margin-top:6px">${esc(d[0])}</p><ol style="padding-left:1.2em;margin:0">${d[1].map((x,j)=>`<li><b>${j+1}학년(${esc(x[0])})</b> ${esc(x[1])}</li>`).join('')}</ol></details>`).join('');
+
+/* ---------- 인지적 요구 수준 ---------- */
+$('#ld-save').onclick=()=>{const d={std:$('#ld-std').value.trim(),q:[0,1,2].map(i=>$('#ld-q'+i).value.trim())};if(!d.std||d.q.filter(Boolean).length<2)return toast('성취기준과 문항을 2개 이상 적어 주세요.');save('ladder',d)};
+function renderLadder(){const L=of('ladder').sort((a,b)=>b.t-a.t);$('#ld-res').innerHTML=L.length?L.map(r=>`<div class="note"><b>${esc(r.data.std)}</b><ol style="padding-left:1.2em;margin:6px 0 0">${(r.data.q||[]).filter(Boolean).map(q=>`<li>${esc(q)}</li>`).join('')}</ol><small>${who(r)}</small></div>`).join(''):'<p class="mute">아직 공유된 사다리가 없어요.</p>'}
+
+/* ---------- 대구학습법 ---------- */
+$('#ten').innerHTML=TEN.map(t=>`<div class="note" style="background:var(--soft);border-color:var(--line)"><span class="mute">${t[0]}</span><br><b>${esc(t[1])}</b><br>${esc(t[2])}</div>`).join('');
+checks('#qs-opts',QSELF,'qself');
+const myQs=()=>((mine('qft')||{data:{}}).data.qs||[]);
+$('#qf-add').onclick=async()=>{let t=$('#qf-in').value.trim();if(!t)return;if(!/[?？]$/.test(t))return toast('물음표로 끝나는 질문으로 올려 주세요.');const qs=[...myQs(),{id:Date.now().toString(36),t}].slice(-20);if(await save('qft',{qs}))$('#qf-in').value=''};
+$('#qf-in').addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();$('#qf-add').click()}});
+$('#qc-add').onclick=async()=>{const t=$('#qc-in').value.trim();if(!t)return;if(await save('qcrit',{t}))$('#qc-in').value=''};
+$('#qf-res').addEventListener('click',e=>{const b=e.target.closest('button[data-vote]');if(!b)return;save('qvote',{pick:b.dataset.vote})});
+$('#qs-save').onclick=()=>save('qself',{v:picked('qself'),t:$('#qs-in').value.trim()});
+function renderQft(){
+  const all=[];of('qft').forEach(r=>(r.data.qs||[]).forEach(q=>all.push({k:r.pid+':'+q.id,t:q.t,r})));
+  const votes={};of('qvote').forEach(r=>{votes[r.data.pick]=(votes[r.data.pick]||0)+1});const myv=(mine('qvote')||{data:{}}).data.pick;
+  $('#qf-n').textContent=all.length?`지금까지 ${all.length}개의 질문`:'';
+  $('#qf-res').innerHTML=all.slice().reverse().map(q=>`<div class="note">${esc(q.t)}<small>${esc(q.r.name||'')}</small><button class="${myv===q.k?'':'ghost'}" data-vote="${esc(q.k)}" style="min-height:34px;padding:2px 10px;font-size:13px;margin-top:6px">${myv===q.k?'내가 고른 질문':'이 질문 고르기'}${votes[q.k]?' · '+votes[q.k]:''}</button></div>`).join('')||'<p class="mute">첫 질문을 올려 보세요.</p>';
+  $('#qc-res').innerHTML=of('qcrit').sort((a,b)=>b.t-a.t).map(r=>`<div class="note">${esc(r.data.t)}<small>${who(r)}</small></div>`).join('');
+  const top=all.filter(q=>votes[q.k]).sort((a,b)=>votes[b.k]-votes[a.k]).slice(0,5);const nv=of('qvote').length;
+  $('#qv-res').innerHTML=top.length?`<p class="mute">${nv}명 투표</p>`+bars(top.map(q=>q.t),top.map(q=>votes[q.k]),nv):'<p class="mute">아직 고른 질문이 없어요.</p>';
+  const qs=of('qself');$('#qs-res').innerHTML=(qs.length?`<p class="mute" style="grid-column:1/-1;margin:0">자기 점검 ${qs.length}명 · ${QSELF.map((l,i)=>l.split(' ')[0]+' '+qs.filter(r=>(r.data.v||[]).includes(i)).length+'명').join(' · ')}</p>`:'')+qs.filter(r=>r.data.t).sort((a,b)=>b.t-a.t).map(r=>`<div class="note">${esc(r.data.t)}<small>${who(r)}</small></div>`).join('');
+}
+
+$('#br-tbl').innerHTML=BRIDGE.map(b=>`<tr><td>${esc(b[0])}</td><td>${esc(b[1])}</td></tr>`).join('');
+$('#br-save').onclick=async()=>{const d={m:$('#br-m').value.trim(),k:$('#br-k').value.trim()};if(!d.m||!d.k)return toast('두 칸을 모두 적어 주세요.');if(await save('bridge',d)){$('#br-m').value='';$('#br-k').value=''}};
+function renderBridge(){$('#br-res').innerHTML=of('bridge').sort((a,b)=>b.t-a.t).map(r=>`<div class="note"><span class="mute">수학 질문</span> ${esc(r.data.m)}<br><span class="mute">지식 질문</span> <b>${esc(r.data.k)}</b><small>${who(r)}</small></div>`).join('')}
+
+/* ---------- 3차시 ---------- */
+checks('#d-comp',COMP,'dcomp');
+$('#d-verbs').innerHTML=VERBS.map(v=>`<button class="ghost" type="button" data-v="${v}" style="min-height:36px;padding:4px 12px;font-size:14px">${v}</button>`).join('');
+$('#d-verbs').onclick=e=>{const b=e.target.closest('button[data-v]');if(!b)return;const i=$('#d-verb');i.value=(i.value?i.value+', ':'')+b.dataset.v;saveDraft()};
+$('#d-grasps').innerHTML=GR.map(g=>`<label for="d-${g[0]}">${g[1]}</label><textarea id="d-${g[0]}" maxlength="400" placeholder="${esc(g[2])}"></textarea>`).join('');
+checks('#d-ai',AI,'dai');checks('#d-mct',MCT,'dmct');
+let crit=[{n:'',p:'',l:['','','','']},{n:'',p:'',l:['','','','']}];
+function renderCrit(){$('#d-crit').innerHTML=crit.map((c,i)=>`<div class="crow" data-i="${i}"><div class="inline"><input type="text" data-f="n" maxlength="60" placeholder="평가 영역·요소 ${i+1} (예: 의사소통)" value="${esc(c.n)}"><input type="text" data-f="p" maxlength="5" placeholder="배점" value="${esc(c.p)}"></div><div class="lvls" style="margin-top:6px">${LVN.map((n,j)=>`<textarea data-f="l${j}" maxlength="300" placeholder="${n}" aria-label="${n}">${esc(c.l[j])}</textarea>`).join('')}</div></div>`).join('')}
+$('#d-crit').addEventListener('input',e=>{const r=e.target.closest('.crow'),f=e.target.dataset.f;if(!r||!f)return;const c=crit[+r.dataset.i];if(f[0]==='l'&&f.length===2)c.l[+f[1]]=e.target.value;else c[f]=e.target.value});
+$('#d-addcrit').onclick=()=>{if(crit.length>=5)return toast('평가 요소는 5개까지 넣을 수 있어요.');crit.push({n:'',p:'',l:['','','','']});renderCrit();saveDraft()};
+const F=['title','target','std','idea','verb','skill','strat','ai2',...GR.map(g=>g[0])];
+const designVal=()=>{const d={};F.forEach(f=>d[f]=$('#d-'+f).value.trim());d.comp=picked('dcomp');d.ai=picked('dai');d.mct=picked('dmct');d.crit=crit;return d};
+const designSet=d=>{if(!d)return;F.forEach(f=>$('#d-'+f).value=d[f]||'');setPicked('dcomp',d.comp);setPicked('dai',d.ai);setPicked('dmct',d.mct);if(d.crit&&d.crit.length)crit=JSON.parse(JSON.stringify(d.crit));renderCrit();score()};
+const score=()=>{$('#d-score').textContent=`8개 중 ${picked('dmct').length}개 충족`};
+let dt;function saveDraft(){clearTimeout(dt);dt=setTimeout(()=>LS.set('pa_design',designVal()),400);score()}
+$('#v-s3').addEventListener('input',saveDraft);$('#v-s3').addEventListener('change',saveDraft);
+const designText=d=>[`[수행평가 설계] ${d.title}`,`대상: ${d.target}`,`성취기준: ${d.std}`,`핵심 아이디어: ${d.idea}`,`평가 영역: ${(d.comp||[]).map(i=>COMP[i]).join(', ')}`,`수행지시어: ${d.verb}`,`핵심 기능·연결 실천 지표: ${d.skill||''}`,`학습 전략·명시적 지도: ${d.strat||''}`,'',...GR.map(g=>`${g[1]}: ${d[g[0]]||''}`),'','[채점기준]',...(d.crit||[]).filter(c=>c.n).map(c=>`- ${c.n} (${c.p||'-'}점)\n  매우 높음: ${c.l[0]}\n  높음: ${c.l[1]}\n  보통: ${c.l[2]}\n  낮음: ${c.l[3]}`),'','[AI 활용 지침]',...(d.ai||[]).map(i=>'- '+AI[i]),...(d.ai2?['- '+d.ai2]:[])].join('\n');
+$('#d-copy').onclick=async()=>{const t=designText(designVal());const b=$('#d-copybox');b.value=t;b.hidden=false;try{await navigator.clipboard.writeText(t);toast('복사했어요.')}catch(e){b.select();toast('아래 상자의 내용을 복사해 주세요.')}};
+$('#d-save').onclick=()=>{const d=designVal();if(!d.title)return toast('과제명을 적어 주세요.');save('design',d)};
+
+/* ---------- 갤러리 ---------- */
+$('#g-filter').onchange=renderGallery;
+$('#gal').addEventListener('click',e=>{const b=e.target.closest('button[data-like]');if(!b)return;const k=pid+'>'+b.dataset.like;const m=rows.find(r=>r.type==='like'&&r.key===k);save('like',{target:b.dataset.like,on:!(m&&m.data.on)},k)});
+$('#gal').addEventListener('submit',async e=>{e.preventDefault();const f=e.target,t=f.querySelector('input').value.trim();if(!t)return;if(await save('fb',{target:f.dataset.t,t},pid+'>'+f.dataset.t+'>'+Date.now()))f.querySelector('input').value=''});
+$('#qna-save').onclick=async()=>{const t=$('#qna-in').value.trim();if(!t)return;if(await save('qna',{t},pid+'>'+Date.now()))$('#qna-in').value=''};
+
+/* ---------- 진행자 모아보기 ---------- */
+let hostOn=false;
+$('#h-form').addEventListener('submit',async e=>{e.preventDefault();try{const b=await crypto.subtle.digest('SHA-256',new TextEncoder().encode($('#h-pw').value.trim()));const h=[...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,'0')).join('');if(h===HOST_PW_HASH){hostOn=true;$('#h-lock').hidden=true;$('#h-main').hidden=false;renderHost()}else{$('#h-err').textContent='비밀번호가 맞지 않습니다.';$('#h-pw').value=''}}catch(err){$('#h-err').textContent='이 브라우저에서는 잠금을 풀 수 없습니다.'}});
+$('#h-big').onclick=()=>document.body.classList.toggle('big');
+const TYPE_NAME={profile:'참여',ptype:'1차시 수행평가 유형',parea:'1차시 영역명',diag:'1차시 성장 나침반 진단',quiz:'2차시 수행지시어 인지 수준',vq:'2차시 수행지시어 15',area4:'2차시 평가 영역 짝짓기',rewrite:'2차시 채점기준 다시 쓰기',mct:'2차시 McTighe 체크리스트',cx:'난이도/인지적 복잡성',seo1:'서·논술형 1번 평가 영역',seo2:'서·논술형 2번 평가 영역',bridge:'지식 질문 만들기',ladder:'수행지시어 사다리',ind:'대구학습법 지표 찾기',qft:'QFT 질문',qcrit:'QFT 분류 기준',qvote:'QFT 질문 투표',qself:'QFT 자기 점검',tq:'3개년 유형 맞히기',dtype:'3개년 시도할 유형',order:'3개년 순서 맞히기',plan3:'3개년 로드맵',design:'3차시 설계',like:'좋아요',fb:'피드백',qna:'질문·소감'};
+const QUIZZES=[['quiz',QUIZ,LV],['vq',VQ,null],['cx',CX,CXL],['area4',AREA4,A4],['ind',IND,INDL],['tq',TQ,DTYPES]];
+const sec=(title,n,html,open)=>`<details class="hsec"${open?' open':''}><summary>${esc(title)} <span class="mute" style="font-weight:400;font-size:14px">${n}</span></summary><div style="margin-top:10px">${html}</div></details>`;
+const wallOf=(list,f)=>list.length?`<div class="wall">${list.map(r=>`<div class="note">${f(r)}<small>${who(r)}</small></div>`).join('')}</div>`:'<p class="mute">아직 응답이 없어요.</p>';
+const cut=(t,n)=>{t=String(t);return t.length>n?t.slice(0,n)+'…':t};
+function renderHost(){if(!hostOn)return;
+  const ppl=of('profile');$('#h-time').textContent='마지막 갱신 '+new Date().toLocaleTimeString('ko-KR',{hour:'2-digit',minute:'2-digit',second:'2-digit'});
+  const st=[['참여 선생님',ppl.length],['전체 응답',rows.length],['공유된 설계',of('design').length],['3개년 로드맵',of('plan3').length],['QFT 질문',of('qft').reduce((n,r)=>n+(r.data.qs||[]).length,0)],['질문·소감',of('qna').length]];
+  $('#h-stats').innerHTML=st.map(x=>`<div class="stat"><span class="mute">${x[0]}</span><b>${x[1]}</b></div>`).join('');
+  let h='';
+  const act=p=>new Set(rows.filter(r=>r.pid===p&&!['profile','like','fb'].includes(r.type)).map(r=>r.type)).size;
+  h+=sec('참여 선생님',ppl.length+'명',`<div style="overflow-x:auto"><table class="stack"><thead><tr><th>이름</th><th>학교</th><th>과목</th><th>참여 시각</th><th>참여 활동 수</th></tr></thead><tbody>${ppl.sort((a,b)=>a.t-b.t).map(r=>`<tr><td>${esc(r.name)}</td><td>${esc(r.school)}</td><td>${esc(r.subject)}</td><td>${r.t?new Date(r.t).toLocaleTimeString('ko-KR',{hour:'2-digit',minute:'2-digit'}):''}</td><td>${act(r.pid)}</td></tr>`).join('')}</tbody></table></div>`,true);
+  h+=sec('퀴즈 정답률','',QUIZZES.map(([t,items,lab])=>{const all=of(t);return `<h3 style="margin-top:8px">${TYPE_NAME[t]} <span class="mute" style="font-size:14px;font-weight:400">${all.length}명</span></h3>`+items.map((q,i)=>{const L=q[3]||lab;const resp=all.filter(r=>(r.data.a||{})[i]!=null);const ok=resp.filter(r=>r.data.a[i]===q[1]).length;const p=resp.length?Math.round(ok/resp.length*100):0;return `<div class="bar" style="grid-template-columns:minmax(0,1fr) minmax(0,12em) 6.5em"><span>${i+1}. ${esc(cut(q[0],60))} <span class="mute">→ ${esc(L[q[1]].split(' (')[0])}</span></span><div class="tr"><div class="fl" style="width:${p}%"></div></div><span class="n">${p}% (${ok}/${resp.length})</span></div>`}).join('')}).join(''),true);
+  const dist=(t,items)=>{const all=of(t);return items.map((q,i)=>{const c=A4.map((_,j)=>all.filter(r=>(r.data.a||{})[i]===j).length);return `<p style="margin:8px 0 2px">${esc(cut(q[0],70))}</p><p class="mute" style="margin:0">${A4.map((l,j)=>`${l} <b style="color:var(--ink)">${c[j]}</b>`).join(' · ')}</p>`}).join('')};
+  h+=sec('서·논술형 사례: 소문항별 평가 영역',of('seo1').length+of('seo2').length+'건','<h3>1. 상자 설계</h3>'+dist('seo1',SEO1)+'<h3 style="margin-top:12px">2. 축제 기념품</h3>'+dist('seo2',SEO2));
+  const pt=of('ptype'),dtp=of('dtype'),mc=of('mct');
+  h+=sec('투표·체크 결과','',`<h3>우리 학교 수행평가 유형 (${pt.length}명)</h3><div class="bars">${bars(PTYPES,PTYPES.map((_,i)=>pt.filter(r=>(r.data.v||[]).includes(i)).length),pt.length)}</div>
+    <h3 style="margin-top:14px">시도할 3개년 연계 유형 (${dtp.length}명)</h3><div class="bars">${bars(DTYPES,DTYPES.map((_,i)=>dtp.filter(r=>(r.data.v||[]).includes(i)).length),dtp.length)}</div>
+    <h3 style="margin-top:14px">McTighe 체크리스트 (${mc.length}명)</h3><div class="bars">${bars(MCT.map(m=>cut(m,26)),MCT.map((_,i)=>mc.filter(r=>(r.data.v||[]).includes(i)).length),mc.length)}</div>
+    <h3 style="margin-top:14px">성장 나침반 진단 (${of('diag').length}명)</h3>${DIAG.map((d,i)=>{const c=[0,1,2].map(j=>of('diag').filter(r=>(r.data.v||[])[i]===j).length);return `<p style="margin:6px 0 0">${esc(d)}</p><p class="mute" style="margin:0">${DLV.map((l,j)=>`${l} ${c[j]}`).join(' · ')}</p>`}).join('')}
+    <h3 style="margin-top:14px">3개년 예시 순서 맞히기</h3><p>${of('order').length}명 도전 · 6개 모두 정답 ${of('order').filter(r=>r.data.n===6).length}명</p>`);
+  h+=sec('1차시 수행평가 영역명',of('parea').length+'건',wallOf(of('parea'),r=>esc(r.data.t)));
+  h+=sec('채점기준 다시 쓰기',of('rewrite').length+'건',wallOf(of('rewrite'),r=>`<span class="mute">${esc(cut(RW[r.data.i]?RW[r.data.i][0]:'',30))}</span><br>${esc(r.data.t)}`));
+  h+=sec('수행지시어 사다리',of('ladder').length+'건',wallOf(of('ladder'),r=>`<b>${esc(r.data.std)}</b><br>${(r.data.q||[]).filter(Boolean).map((q,i)=>`${i+1}) ${esc(q)}`).join('<br>')}`));
+  h+=sec('지식 질문 만들기',of('bridge').length+'건',wallOf(of('bridge'),r=>`${esc(r.data.m)}<br>→ <b>${esc(r.data.k)}</b>`));
+  const votes={};of('qvote').forEach(r=>{votes[r.data.pick]=(votes[r.data.pick]||0)+1});const qs=[];of('qft').forEach(r=>(r.data.qs||[]).forEach(q=>qs.push({k:r.pid+':'+q.id,t:q.t,r})));qs.sort((a,b)=>(votes[b.k]||0)-(votes[a.k]||0));
+  h+=sec('QFT 질문과 투표',qs.length+'개',qs.length?`<div class="wall">${qs.map(q=>`<div class="note">${esc(q.t)}<small>${who(q.r)} · ${votes[q.k]||0}표</small></div>`).join('')}</div>`:'<p class="mute">아직 질문이 없어요.</p>');
+  h+=sec('QFT 분류 기준 · 전이',of('qcrit').length+of('qself').length+'건',wallOf(of('qcrit'),r=>'기준: '+esc(r.data.t))+wallOf(of('qself').filter(r=>r.data.t),r=>'전이: '+esc(r.data.t)));
+  const likes={},fbs={};of('like').forEach(r=>{if(r.data.on)likes[r.data.target]=(likes[r.data.target]||0)+1});of('fb').forEach(r=>{fbs[r.data.target]=(fbs[r.data.target]||0)+1});
+  const gal=rows.filter(r=>r.type==='design'||r.type==='plan3');
+  h+=sec('공유된 설계와 로드맵',gal.length+'건',gal.length?`<div style="overflow-x:auto"><table class="stack"><thead><tr><th>구분</th><th>제목</th><th>작성자</th><th>좋아요</th><th>피드백</th></tr></thead><tbody>${gal.map(r=>{const id=r.type+':'+r.pid;return `<tr><td>${r.type==='design'?'설계':'로드맵'}</td><td>${esc(r.data.title||'')}</td><td>${esc(r.name)} (${esc(r.school)})</td><td>${likes[id]||0}</td><td>${fbs[id]||0}</td></tr>`}).join('')}</tbody></table></div><p class="mute">자세한 내용은 나눔 갤러리 탭에서 볼 수 있습니다.</p>`:'<p class="mute">아직 없어요.</p>');
+  h+=sec('질문·소감',of('qna').length+'건',wallOf(of('qna'),r=>esc(r.data.t)),true);
+  const opened=[...document.querySelectorAll('#h-body details')].map(d=>d.open);
+  $('#h-body').innerHTML=h;
+  if(opened.length)document.querySelectorAll('#h-body details').forEach((d,i)=>{if(opened[i]!=null)d.open=opened[i]});
+}
+const tableRows=()=>[['시각','활동','이름','학교','과목','내용'],...rows.slice().sort((a,b)=>a.t-b.t).map(r=>[r.t?new Date(r.t).toLocaleString('ko-KR'):'',TYPE_NAME[r.type]||r.type,r.name,r.school,r.subject,JSON.stringify(r.data)])];
+$('#h-csv').onclick=()=>{const csv='\ufeff'+tableRows().map(r=>r.map(c=>'"'+String(c??'').replace(/"/g,'""')+'"').join(',')).join('\r\n');try{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([csv],{type:'text/csv'}));a.download='수행평가워크숍_응답.csv';document.body.appendChild(a);a.click();a.remove();toast('CSV 파일을 저장했어요.')}catch(e){toast('저장이 막혀 있어요. 표로 복사를 이용하세요.')}};
+$('#h-copy').onclick=async()=>{const t=tableRows().map(r=>r.map(c=>String(c??'').replace(/[\t\n]/g,' ')).join('\t')).join('\n');const b=$('#h-copybox');b.value=t;try{await navigator.clipboard.writeText(t);toast('복사했어요. 스프레드시트에 붙여 넣으세요.')}catch(e){b.hidden=false;b.select();toast('아래 상자의 내용을 복사해 주세요.')}};
+
+/* ---------- 렌더링 ---------- */
+function poll(sel,type,items,labels,short){const all=of(type),my=(mine(type)||{data:{}}).data.a||{};
+  $(sel).innerHTML=items.map((q,i)=>{const LB=q[3]||labels,SH=q[3]||short,op=q[1]==null;const m=my[i],done=m!=null;const c=LB.map((_,j)=>all.filter(r=>(r.data.a||{})[i]===j).length);const n=c.reduce((x,y)=>x+y,0);
+    const cols=LB.length===4?(LB.every(x=>x.length<=12)?4:2):Math.min(LB.length,3);
+    const res=done?(op?`<div class="res"><span class="mute">연수실 응답 ${n}명:</span> ${SH.map((l,j)=>`${esc(l)} <b>${c[j]}</b>`).join(' / ')}</div>`:`<div class="res"><span class="${m===q[1]?'ok':'bad'}">${m===q[1]?'정답!':'다시 생각해 보세요.'}</span> 정답: ${esc(LB[q[1]].split(' (')[0])}${q[2]?' · '+esc(q[2]):''}<br><span class="mute">연수실 응답 ${n}명: ${SH.map((l,j)=>`${esc(l)} ${c[j]}`).join(' / ')}</span></div>`):'';
+    return `<div class="q"><div>${q[5]?'':`<b>${i+1}.</b> `}${esc(q[0])}</div>${q[2]&&op?`<div class="mute" style="font-size:14px">${esc(q[2])}</div>`:''}<div class="lv" style="--n:${cols}">${LB.map((l,j)=>`<button data-poll="${type}" data-q="${i}" data-l="${j}" class="${m===j?'mine':''} ${done&&!op&&q[1]===j?'ans':''}">${esc(l)}</button>`).join('')}</div>${res}${q[4]?`<details style="margin-top:8px"><summary style="cursor:pointer;color:var(--blue)">예시 답안 보기</summary><div class="note" style="white-space:pre-line;margin-top:6px;background:var(--soft);border-color:var(--line)">${esc(q[4])}</div></details>`:''}</div>`}).join('')}
+
+function renderRw(){const i=+$('#rw-item').value;const list=of('rewrite').filter(r=>r.data.i===i).sort((a,b)=>b.t-a.t);
+  $('#rw-res').innerHTML=list.length?`<div class="wall">${list.map(r=>`<div class="note">${esc(r.data.t)}<small>${who(r)}</small></div>`).join('')}</div>`:'<p class="mute">아직 공유된 답이 없어요. 첫 번째로 남겨 주세요.</p>'}
+function renderGallery(){
+  const f=$('#g-filter').value;const items=rows.filter(r=>(r.type==='design'||r.type==='plan3')&&(f==='all'||r.type===f)).sort((a,b)=>b.t-a.t);
+  const likes={},fbs={};of('like').forEach(r=>{if(r.data.on)likes[r.data.target]=(likes[r.data.target]||0)+1});of('fb').forEach(r=>(fbs[r.data.target]=fbs[r.data.target]||[]).push(r));
+  $('#gal').innerHTML=items.length?items.map(r=>{const id=r.type+':'+r.pid,d=r.data;const iLike=rows.some(x=>x.type==='like'&&x.key===pid+'>'+id&&x.data.on);
+    let body;
+    if(r.type==='design')body=`<p><span class="tag" style="background:var(--soft);color:var(--blue2)">수행평가 설계</span> ${esc(d.target)} · 평가 영역: ${esc((d.comp||[]).map(i=>COMP[i]).join(', ')||'-')}</p>
+      <p><b>수행지시어</b> ${esc(d.verb||'-')}</p>${d.skill?`<p><b>핵심 기능·실천 지표</b> ${esc(d.skill)}</p>`:''}${d.strat?`<p><b>학습 전략</b> ${esc(d.strat)}</p>`:''}
+      <details><summary>GRASPS·채점기준 자세히 보기</summary>
+      <table style="margin-top:8px"><tbody>${d.std?`<tr><th>성취기준</th><td>${esc(d.std)}</td></tr>`:''}${d.idea?`<tr><th>핵심 아이디어</th><td>${esc(d.idea)}</td></tr>`:''}${GR.map(g=>d[g[0]]?`<tr><th>${g[1]}</th><td>${esc(d[g[0]])}</td></tr>`:'').join('')}</tbody></table>
+      ${(d.crit||[]).filter(c=>c.n).map(c=>`<div style="overflow-x:auto;margin-top:8px"><table><thead><tr><th>${esc(c.n)} ${c.p?'('+esc(c.p)+'점)':''}</th>${LVN.map(n=>`<th>${n}</th>`).join('')}</tr></thead><tbody><tr><td></td>${c.l.map(x=>`<td>${esc(x)}</td>`).join('')}</tr></tbody></table></div>`).join('')}
+      ${(d.ai||[]).length||d.ai2?`<p><b>AI 활용 지침</b></p><ul>${(d.ai||[]).map(i=>`<li>${esc(AI[i])}</li>`).join('')}${d.ai2?`<li>${esc(d.ai2)}</li>`:''}</ul>`:''}
+      <p class="mute">체크리스트 ${(d.mct||[]).length}/8 충족</p></details>`;
+    else body=`<p><span class="tag" style="background:var(--soft);color:var(--blue2)">3개년 로드맵</span></p>
+      <div style="overflow-x:auto"><table><tbody>${SEM.map((s,i)=>{const x=(d.s||[])[i]||[];const l=(d.l||[])[i-1];return (i>0&&l!==''&&l!=null?`<tr><td colspan="3" class="mute">↓ ${esc(DTYPES[+l]||'')}</td></tr>`:'')+`<tr><th>${s}</th><td style="white-space:nowrap">${esc(x[0]||'')}</td><td>${esc(x[1]||'')}</td></tr>`}).join('')}</tbody></table></div>${d.note?`<p style="margin-top:8px">${esc(d.note)}</p>`:''}`;
+    const fl=(fbs[id]||[]).sort((a,b)=>a.t-b.t);
+    return `<article class="card gcard"><h3>${esc(r.type==='design'?d.title:d.title)}</h3><p class="mute" style="margin-top:-4px">${who(r)} · ${esc(r.subject||'')}</p>${body}
+      <div class="row"><button class="${iLike?'':'ghost'}" data-like="${esc(id)}">좋아요 ${likes[id]||0}</button></div>
+      <div class="fbl">${fl.map(x=>`<div class="note">${esc(x.data.t)}<small>${who(x)}</small></div>`).join('')}</div>
+      <form class="row" data-t="${esc(id)}"><input type="text" maxlength="200" placeholder="피드백 남기기 (예: 수행지시어가 명확해요)" style="flex:1 1 220px" aria-label="피드백"><button>남기기</button></form></article>`}).join('')
+  :'<p class="mute">아직 공유된 설계가 없어요. 3차시 실습이나 3개년 로드맵을 공유해 보세요.</p>'}
+function renderAll(){
+  const ppl=of('profile');$('#cnt').textContent=ppl.length;
+  $('#people').innerHTML=ppl.slice(-40).map(r=>`<span class="chip">${esc(r.name)} · ${esc(r.school)}</span>`).join('');
+  const pt=of('ptype');const pc=PTYPES.map((_,i)=>pt.filter(r=>(r.data.v||[]).includes(i)).length);$('#ptype-res').innerHTML=pt.length?`<p class="mute">${pt.length}명 응답</p>`+bars(PTYPES,pc,pt.length):'';
+  $('#parea-res').innerHTML=of('parea').sort((a,b)=>b.t-a.t).map(r=>`<div class="note">${esc(r.data.t)}<small>${who(r)}</small></div>`).join('');
+  const dg=of('diag');DIAG.forEach((_,i)=>{const c=[0,1,2].map(j=>dg.filter(r=>(r.data.v||[])[i]===j).length);const n=dg.length;$('#dgs'+i).innerHTML=n?c.map((x,j)=>`<span style="width:${x/n*100}%;background:${DCOL[j]}" title="${DLV[j]} ${x}명"></span>`).join(''):'';$('#dgt'+i).textContent=n?DLV.map((l,j)=>`${l} ${c[j]}`).join(' · '):'아직 응답이 없어요'});
+  poll('#quiz','quiz',QUIZ,LV,['①','②','③']);poll('#cx','cx',CX,CXL,CXL);poll('#tq','tq',TQ,DTYPES,DTYPES.map((_,i)=>'유형'+(i+1)));
+  poll('#vq','vq',VQ,[],[]);$('#vt').innerHTML=VT.map(v=>`<tr><th>${esc(v[0])}</th><td>${esc(v[1])}</td></tr>`).join('');poll('#area4','area4',AREA4,A4,A4);poll('#ind','ind',IND,INDL,INDL.map(x=>x.split(' ')[0]));
+  renderLadder();renderQft();renderBridge();poll('#seo1','seo1',SEO1,A4,A4);poll('#seo2','seo2',SEO2,A4,A4);
+  renderRw();
+  const mc=of('mct');$('#mct').querySelectorAll('label').forEach((lab,i)=>{let b=lab.nextElementSibling;if(!b||!b.classList.contains('bar')){b=document.createElement('div');b.className='bar';lab.after(b)}const n=mc.filter(r=>(r.data.v||[]).includes(i)).length,p=mc.length?Math.round(n/mc.length*100):0;b.innerHTML=`<span class="mute">연수실</span><div class="tr"><div class="fl" style="width:${p}%"></div></div><span class="n">${p}%</span>`});
+  const dtp=of('dtype');const dc=DTYPES.map((_,i)=>dtp.filter(r=>(r.data.v||[]).includes(i)).length);$('#dtype-res').innerHTML=dtp.length?`<p class="mute">${dtp.length}명 응답</p>`+bars(DTYPES.map(d=>d.replace(' 유형','')),dc,dtp.length):'';
+  const od=of('order');$('#ord-stat').textContent=od.length?`연수실 ${od.length}명 도전 · 6개 모두 맞힌 선생님 ${od.filter(r=>r.data.n===6).length}명`:'';
+  renderGallery();renderHost();
+  $('#qna-res').innerHTML=of('qna').sort((a,b)=>b.t-a.t).map(r=>`<div class="note">${esc(r.data.t)}<small>${who(r)}</small></div>`).join('');
+}
+
+/* ---------- 시작 ---------- */
+{const g=$('#ticks');let s='';for(let i=0;i<36;i++){const a=i*10*Math.PI/180,r1=i%9?142:132;s+=`<line x1="${200+r1*Math.sin(a)}" y1="${200-r1*Math.cos(a)}" x2="${200+150*Math.sin(a)}" y2="${200-150*Math.cos(a)}" stroke="var(--blue)" stroke-width="2"/>`}g.innerHTML=s}
+$('#banner').hidden=LIVE;
+if(typeof SITE!=='undefined')document.querySelectorAll('[data-site]').forEach(el=>{if(SITE[el.dataset.site])el.textContent=SITE[el.dataset.site]});
+if(!/github\.io$/.test(location.hostname))$('.home').style.display='none';
+$('#refresh').onclick=refresh;
+renderCrit();renderOrder(false);showMe();route();
+planSet(LS.get('pa_plan',null));
+const dr=LS.get('pa_design',null);designSet(dr);score();
+refresh().then(()=>{
+  const m=mine('ptype');if(m)setPicked('ptype',m.data.v);const dg=mine('diag');if(dg)(dg.data.v||[]).forEach((v,i)=>{const x=document.querySelector(`input[name=dg${i}][value="${v}"]`);if(x)x.checked=true});
+  const mc=mine('mct');if(mc)setPicked('mct',mc.data.v);const qsf=mine('qself');if(qsf)setPicked('qself',qsf.data.v);const dt2=mine('dtype');if(dt2)setPicked('dtype',dt2.data.v);
+  if(!dr){const d=mine('design');if(d)designSet(d.data)}if(!LS.get('pa_plan',null)){const p=mine('plan3');if(p)planSet(p.data)}
+});
+if(LIVE)setInterval(()=>{if(!document.hidden)refresh()},15000);
+}
+</script>
+</body>
