@@ -4,6 +4,8 @@
  * 모든 응답은 이 시트의 '응답' 탭에 한 줄씩 저장됩니다.
  */
 var SHEET = '응답';
+// 진행자 비밀번호의 SHA-256 (index.html의 HOST_PW_HASH와 같은 값). 참여자 삭제에만 쓰입니다.
+var HOST_PW_HASH = '043b901f48c813cfb6c1bb34ff866f0f73e2690a8181de6121a0278f31b6253d';
 var TYPES = ['profile', 'ptype', 'parea', 'diag', 'quiz', 'rewrite', 'mct', 'dtype', 'order', 'plan3', 'cx', 'tq', 'hess', 'ladder', 'calc', 'area4', 'ind', 'qft', 'qcrit', 'qvote', 'qself', 'verb', 'vq', 'seo1', 'seo2', 'bridge', 'design', 'like', 'fb', 'qna'];
 
 function json_(text) {
@@ -15,6 +17,7 @@ function doPost(e) {
   try {
     var body = JSON.parse(e.postData.contents);
     if (body.fn === 'save') return json_(save(body.rec));
+    if (body.fn === 'removePid') return json_(removePid(body.rec, body.pw));
     return json_(JSON.stringify({ error: '알 수 없는 요청입니다.' }));
   } catch (err) {
     return json_(JSON.stringify({ error: String(err && err.message || err) }));
@@ -90,6 +93,34 @@ function save(rec) {
     }
     if (found > 0) s.getRange(found, 1, 1, 8).setValues([row]);
     else s.appendRow(row);
+    CacheService.getScriptCache().remove('all');
+  } finally {
+    lock.releaseLock();
+  }
+  return listAll();
+}
+
+function sha256_(text) {
+  return Utilities.computeDigest(Utilities.DigestAlgorithm.SHA_256, String(text || ''), Utilities.Charset.UTF_8)
+    .map(function (b) { return ('0' + ((b + 256) % 256).toString(16)).slice(-2); }).join('');
+}
+
+// 진행자 화면에서 참여자 한 명의 기록(참여 정보와 모든 응답)을 지웁니다.
+function removePid(rec, pw) {
+  if (sha256_(pw) !== HOST_PW_HASH) throw new Error('진행자 비밀번호가 맞지 않습니다.');
+  var pid = String(rec && rec.pid || '');
+  if (!pid) throw new Error('잘못된 요청입니다.');
+  var lock = LockService.getScriptLock();
+  lock.waitLock(15000);
+  try {
+    var s = sheet_();
+    var n = s.getLastRow();
+    if (n > 1) {
+      var ids = s.getRange(2, 4, n - 1, 1).getValues();
+      for (var i = ids.length - 1; i >= 0; i--) {
+        if (String(ids[i][0]).replace(/^'/, '') === pid) s.deleteRow(i + 2);
+      }
+    }
     CacheService.getScriptCache().remove('all');
   } finally {
     lock.releaseLock();
